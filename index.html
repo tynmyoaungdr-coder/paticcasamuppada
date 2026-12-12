@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -96,51 +97,6 @@
             <div class="w-full max-w-[650px] aspect-square relative">
                 <svg id="paticca-svg" viewBox="0 0 800 800" class="w-full h-full drop-shadow-sm">
                     <defs>
-                        <!-- Curved Text Paths for Quadrant 1 (Top-Right: 0 to 90 deg from Top) -->
-                        <!-- Note: SVG angles: 0 is right (3 o'clock), -90 is top (12 o'clock), 90 is bottom (6 o'clock), 180 is left (9 o'clock) -->
-                        
-                        <!-- Ring 7: Outer Dark Navy Band (R = 352) -->
-                        <path id="p_q1_r7" d="M 415,48 A 352,352 0 0,1 752,385" fill="none"/>
-                        <path id="p_q2_r7" d="M 752,415 A 352,352 0 0,1 415,752" fill="none"/>
-                        <path id="p_q3_r7" d="M 385,752 A 352,352 0 0,1 48,415" fill="none"/>
-                        <path id="p_q4_r7" d="M 48,385 A 352,352 0 0,1 385,48" fill="none"/>
-
-                        <!-- Ring 6: Cream Band (R = 313) -->
-                        <path id="p_q1_r6" d="M 412,87 A 313,313 0 0,1 713,388" fill="none"/>
-                        <path id="p_q2_r6" d="M 713,412 A 313,313 0 0,1 412,713" fill="none"/>
-                        <path id="p_q3_r6" d="M 388,713 A 313,313 0 0,1 87,412" fill="none"/>
-                        <path id="p_q4_r6" d="M 87,388 A 313,313 0 0,1 388,87" fill="none"/>
-
-                        <!-- Ring 5: Cyan Band (R = 275) -->
-                        <path id="p_q1_r5" d="M 410,125 A 275,275 0 0,1 675,390" fill="none"/>
-                        <path id="p_q2_r5" d="M 675,410 A 275,275 0 0,1 410,675" fill="none"/>
-                        <path id="p_q3_r5" d="M 390,675 A 275,275 0 0,1 125,410" fill="none"/>
-                        <path id="p_q4_r5" d="M 125,390 A 275,275 0 0,1 390,125" fill="none"/>
-
-                        <!-- Ring 4: Gold/Yellow Band (R = 232) -->
-                        <path id="p_q1_r4" d="M 410,168 A 232,232 0 0,1 632,390" fill="none"/>
-                        <path id="p_q2_r4" d="M 632,410 A 232,232 0 0,1 410,632" fill="none"/>
-                        <path id="p_q3_r4" d="M 390,632 A 232,232 0 0,1 168,410" fill="none"/>
-                        <path id="p_q4_r4" d="M 168,390 A 232,232 0 0,1 390,168" fill="none"/>
-
-                        <!-- Ring 3: Lavender Band (R = 188) -->
-                        <path id="p_q1_r3" d="M 408,212 A 188,188 0 0,1 588,392" fill="none"/>
-                        <path id="p_q2_r3" d="M 588,408 A 188,188 0 0,1 408,588" fill="none"/>
-                        <path id="p_q3_r3" d="M 392,588 A 188,188 0 0,1 212,408" fill="none"/>
-                        <path id="p_q4_r3" d="M 212,392 A 188,188 0 0,1 392,212" fill="none"/>
-
-                        <!-- Ring 2: Pink/Coral Band (R = 152) -->
-                        <path id="p_q1_r2" d="M 408,248 A 152,152 0 0,1 552,392" fill="none"/>
-                        <path id="p_q2_r2" d="M 552,408 A 152,152 0 0,1 408,552" fill="none"/>
-                        <path id="p_q3_r2" d="M 392,552 A 152,152 0 0,1 248,408" fill="none"/>
-                        <path id="p_q4_r2" d="M 248,392 A 152,152 0 0,1 392,248" fill="none"/>
-
-                        <!-- Ring 1: Inner Yellow Sacca Band (R = 114) -->
-                        <path id="p_q1_r1" d="M 408,286 A 114,114 0 0,1 514,392" fill="none"/>
-                        <path id="p_q2_r1" d="M 514,408 A 114,114 0 0,1 408,514" fill="none"/>
-                        <path id="p_q3_r1" d="M 392,514 A 114,114 0 0,1 286,408" fill="none"/>
-                        <path id="p_q4_r1" d="M 286,392 A 114,114 0 0,1 392,286" fill="none"/>
-
                         <!-- Arrowhead marker -->
                         <marker id="red-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                             <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
@@ -211,89 +167,848 @@
                         <path d="M 48,175 A 385,385 0 0,1 175,48" fill="none" stroke="#dc2626" stroke-width="8" marker-end="url(#red-arrow)"/>
                     </g>
 
-                    <!-- ==================== TEXT LABELS ON WHEEL ==================== -->
+                    <!-- DYNAMICALLY RENDERED CURVED ARC LABELS (100% Mobile Compatible) -->
+                    <g id="curved-labels-layer"></g>
 
-                    <!-- QUADRANT 1 (Top-Right) -->
-                    <!-- Ring 7: ဝဋ် (၃) ပါး -->
-                    <text font-size="14" font-weight="600" fill="#ffffff" class="clickable-text" onclick="selectTopic('kilesa_vatta')">
-                        <textPath href="#p_q1_r7" startOffset="14%">ကိလေသဝဋ် (၃) ပါး</textPath>
-                    </text>
-                    <text font-size="14" font-weight="600" fill="#ffffff" class="clickable-text" onclick="selectTopic('kamma_vatta')">
-                        <textPath href="#p_q1_r7" startOffset="66%">ကမ္မဝဋ် (၂) ပါး</textPath>
-                    </text>
-
-                    <!-- Ring 6: အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး -->
-                    <text font-size="13.5" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q1_factors')">
-                        <textPath href="#p_q1_r6" startOffset="50%" text-anchor="middle">အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး</textPath>
-                    </text>
-
-                    <!-- Ring 5: အဝိဇ္ဇာ သင်္ခါရ တဏှာ ဥပါဒါန် ဘဝ -->
-                    <text font-size="13" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q1_r5" startOffset="8%" class="clickable-text" onclick="selectTopic('avijja')">အဝိဇ္ဇာ</textPath>
-                    </text>
-                    <text font-size="13" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q1_r5" startOffset="28%" class="clickable-text" onclick="selectTopic('sankhara')">သင်္ခါရ</textPath>
-                    </text>
-                    <text font-size="13" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q1_r5" startOffset="48%" class="clickable-text" onclick="selectTopic('tanha')">တဏှာ</textPath>
-                    </text>
-                    <text font-size="13" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q1_r5" startOffset="66%" class="clickable-text" onclick="selectTopic('upadana')">ဥပါဒါန်</textPath>
-                    </text>
-                    <text font-size="13" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q1_r5" startOffset="86%" class="clickable-text" onclick="selectTopic('bhava')">ဘဝ</textPath>
-                    </text>
-
-                    <!-- Ring 4: အဝိဇ္ဇာ & သင်္ခါရ (Main Past Causes) -->
+                    <!-- INNER RING 4 ELLIPSES & STACKED LABELS -->
+                    <!-- Q1: အဝိဇ္ဇာ & သင်္ခါရ -->
                     <g class="clickable-node" onclick="selectTopic('avijja')">
-                        <ellipse cx="472" cy="182" rx="28" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(18 472 182)"/>
+                        <ellipse cx="472" cy="182" rx="30" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(18 472 182)"/>
                         <text x="472" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b" transform="rotate(18 472 182)">အဝိဇ္ဇာ</text>
                     </g>
                     <g class="clickable-node" onclick="selectTopic('sankhara')">
-                        <ellipse cx="585" cy="272" rx="26" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(52 585 272)"/>
+                        <ellipse cx="585" cy="272" rx="28" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(52 585 272)"/>
                         <text x="585" y="277" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b" transform="rotate(52 585 272)">သင်္ခါရ</text>
                     </g>
 
-                    <!-- Ring 3: လွန်လေပြီးသော အတိတ်ကာလ -->
-                    <text font-size="12.5" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('past_time')">
-                        <textPath href="#p_q1_r3" startOffset="50%" text-anchor="middle">လွန်လေပြီးသော အတိတ်ကာလ</textPath>
-                    </text>
-                    <!-- Ring 2: အတိတ်အကြောင်းတလွှာ -->
-                    <text font-size="12" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q1')">
-                        <textPath href="#p_q1_r2" startOffset="50%" text-anchor="middle">အတိတ်အကြောင်းတလွှာ</textPath>
-                    </text>
-                    <!-- Ring 1: သမုဒယသစ္စာ -->
-                    <text font-size="12" font-weight="700" fill="#7f1d1d" class="clickable-text" onclick="selectTopic('samudaya_sacca')">
-                        <textPath href="#p_q1_r1" startOffset="50%" text-anchor="middle">သမုဒယသစ္စာ</textPath>
-                    </text>
+                    <!-- Q2: ဝိညာဏ် နာမ်ရုပ် သဠာယတန ဖဿ ဝေဒနာ -->
+                    <text x="605" y="452" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('vinnana')" transform="rotate(-70 605 452)">ဝိညာဏ်</text>
+                    <text x="580" y="468" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('namarupa')" transform="rotate(-65 580 468)">နာမ်ရုပ်</text>
+                    <text x="550" y="535" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('salayatana')" transform="rotate(-45 550 535)">သဠာယတန</text>
+                    <text x="500" y="582" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('phassa')" transform="rotate(-25 500 582)">ဖဿ</text>
+                    <text x="455" y="605" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626" class="clickable-text" onclick="selectTopic('vedana')" transform="rotate(-12 455 605)">ဝေဒနာ</text>
 
+                    <!-- Q3: တဏှာ, ဥပါဒါန်, ကမ္မဘဝ -->
+                    <g class="clickable-node" onclick="selectTopic('tanha')">
+                        <ellipse cx="332" cy="602" rx="28" ry="14" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(18 332 602)"/>
+                        <text x="332" y="606" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b" transform="rotate(18 332 602)">တဏှာ</text>
+                    </g>
+                    <g class="clickable-node" onclick="selectTopic('upadana')">
+                        <ellipse cx="255" cy="555" rx="31" ry="14" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(42 255 555)"/>
+                        <text x="255" y="559" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e1b4b" transform="rotate(42 255 555)">ဥပါဒါန်</text>
+                    </g>
+                    <g class="clickable-node" onclick="selectTopic('bhava')">
+                        <ellipse cx="195" cy="465" rx="23" ry="13" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(75 195 465)"/>
+                        <text x="195" y="469" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" transform="rotate(75 195 465)">ကမ္မ</text>
+                        <ellipse cx="215" cy="505" rx="21" ry="12" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(62 215 505)"/>
+                        <text x="215" y="509" text-anchor="middle" font-size="12" font-weight="700" fill="#1e1b4b" transform="rotate(62 215 505)">ဘဝ</text>
+                    </g>
 
-                    <!-- QUADRANT 2 (Bottom-Right) -->
-                    <!-- Ring 7: ဝေဒနာနိရောဓာ တဏှာနိရောဓော... -->
-                    <text font-size="12" font-weight="600" fill="#fde047" class="clickable-text" onclick="showCutoffGuide()">
-                        <textPath href="#p_q2_r7" startOffset="50%" text-anchor="middle">ဝေဒနာနိရောဓာ တဏှာနိရောဓော ပဋိစ္စသမုပ္ပါဒ် ထွက်လမ်း</textPath>
-                    </text>
+                    <!-- Q4: ဇာတိ, ဥပပတ္တိဘဝ, ဇရာ မရဏ -->
+                    <text x="200" y="330" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('jati')" transform="rotate(-68 200 330)">ဇာတိ</text>
+                    <text x="222" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('jati')" transform="rotate(-68 222 340)">ဥပပတ္တိဘဝ</text>
+                    <text x="285" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('jaramarana')" transform="rotate(-32 285 215)">ဇရာ မရဏ</text>
 
-                    <!-- Ring 6: ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး -->
-                    <text font-size="13" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q2_factors')">
-                        <textPath href="#p_q2_r6" startOffset="50%" text-anchor="middle">ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး</textPath>
-                    </text>
+                    <!-- THREE CONNECTIONS (အစပ် ၃ ပါး) -->
+                    <!-- Right: စပ် (၁) -->
+                    <g class="clickable-node" onclick="selectTopic('asat1')">
+                        <text x="615" y="405" text-anchor="middle" font-size="14" font-weight="700" fill="#fde047">စပ်</text>
+                        <path d="M 615,375 L 615,425" stroke="#dc2626" stroke-width="2.5" marker-start="url(#red-arrow)" marker-end="url(#red-arrow)"/>
+                    </g>
+                    <!-- Bottom: စပ် (၂) -->
+                    <g class="clickable-node" onclick="selectTopic('asat2')">
+                        <text x="400" y="605" text-anchor="middle" font-size="14" font-weight="700" fill="#fde047">စပ်</text>
+                        <path d="M 370,625 L 430,625" stroke="#dc2626" stroke-width="2.5" marker-start="url(#red-arrow)" marker-end="url(#red-arrow)"/>
+                    </g>
+                    <!-- Left: စပ် (၃) -->
+                    <g class="clickable-node" onclick="selectTopic('asat3')">
+                        <text x="185" y="405" text-anchor="middle" font-size="14" font-weight="700" fill="#fde047">စပ်</text>
+                        <path d="M 185,375 L 185,425" stroke="#dc2626" stroke-width="2.5" marker-start="url(#red-arrow)" marker-end="url(#red-arrow)"/>
+                    </g>
 
-                    <!-- Ring 5: ဝိညာဏ် နာမ်ရုပ် သဠာယတန ဖဿ ဝေဒနာ -->
-                    <text font-size="12.5" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q2_r5" startOffset="6%" class="clickable-text" onclick="selectTopic('vinnana')">ဝိညာဏ်</textPath>
-                    </text>
-                    <text font-size="12.5" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q2_r5" startOffset="26%" class="clickable-text" onclick="selectTopic('namarupa')">နာမ်ရုပ်</textPath>
-                    </text>
-                    <text font-size="12.5" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q2_r5" startOffset="46%" class="clickable-text" onclick="selectTopic('salayatana')">သဠာယတန</textPath>
-                    </text>
-                    <text font-size="12.5" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q2_r5" startOffset="69%" class="clickable-text" onclick="selectTopic('phassa')">ဖဿ</textPath>
-                    </text>
-                    <text font-size="12.5" font-weight="700" fill="#0f172a">
-                        <textPath href="#p_q2_r5" startOffset="83%" class="clickable-text" onclick="selectTopic('vedana')">ဝေဒနာ</textPath>
-                    </text>
+                    <!-- RED INTERNAL CONNECTING LINES -->
+                    <g fill="none" stroke="#dc2626" stroke-width="2" opacity="0.85" pointer-events="none">
+                        <path d="M 415,312 C 425,250 445,220 462,197" marker-end="url(#red-arrow)"/>
+                        <path d="M 605,258 C 635,230 680,220 715,235" marker-end="url(#red-arrow)"/>
+                        <path d="M 565,288 C 520,350 440,420 345,588"/>
+                        <path d="M 275,565 C 295,580 310,590 320,595"/>
+                        <path d="M 225,515 C 235,530 240,540 245,548"/>
+                        <path d="M 268,200 C 250,160 240,120 245,85" marker-end="url(#red-arrow)"/>
+                    </g>
+                </svg>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 text-center">
+                * စက်ဝိုင်းပေါ်ရှိ မည်သည့်စာသားကိုမဆို နှိပ်၍ အသေးစိတ် ဖတ်ရှုနိုင်ပါသည်။
+            </p>
+        </div>
 
-                    <!-- Ring 4: ဝိညာဏ် နာမ်ရုပ် သဠာယတန ဖဿ ဝေဒနာ (Sta
+        <!-- Right Column: Explanation & Details Panel -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-lg border border-amber-200/80 p-5 sm:p-6 flex flex-col justify-between min-h-[500px] lg:sticky lg:top-6">
+            <div id="detail-content" class="space-y-4">
+                <!-- Dynamic Content Injected Here -->
+            </div>
+
+            <!-- Footer Navigation inside Card -->
+            <div class="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                <span>မိုးကုတ်ဝိပဿနာ တရားစဉ်</span>
+                <div class="flex gap-2">
+                    <button onclick="navigateStep(-1)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition">
+                        &larr; ရှေ့သို့
+                    </button>
+                    <button onclick="navigateStep(1)" class="px-3 py-1.5 bg-indigo-900 hover:bg-indigo-800 text-white rounded-lg font-medium transition">
+                        နောက်သို့ &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Knowledge Base containing detailed explanations for every element in the Mogok Paticcasamuppada Wheel
+        const knowledgeBase = {
+            overview: {
+                badge: "ခြုံငုံသုံးသပ်ချက် (Overview)",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "မိုးကုတ်ဆရာတော်ဘုရားကြီး၏ ပဋိစ္စသမုပ္ပါဒ် စက်ဝိုင်း ဖွဲ့စည်းပုံ",
+                subtitle: "မူလနှစ်ဖြာ၊ သစ္စာနှစ်ခု၊ လေးခုအလွှာ၊ အင်္ဂါ (၁၂) ပါး",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ပဋိစ္စသမုပ္ပါဒ် စက်ဝိုင်းဒေသနာတော်ကြီးကို တစ်ခုလုံးခြုံငုံမိစေရန် မိုးကုတ်ဆရာတော်ဘုရားကြီးက အောက်ပါ အခြေခံမူဘောင်များဖြင့် အလွယ်တကူ မှတ်သားနိုင်ရန် စီစဉ်ပေးထားပါသည်-
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 my-3">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="font-bold text-amber-900 text-sm">၁။ မူလ (၂) ဖြာ</div>
+                            <div class="text-xs text-slate-600 mt-1">အလယ်ဗဟိုရှိ <b>အဝိဇ္ဇာ</b> နှင့် <b>တဏှာ</b> တို့သည် သံသရာစက်ဝိုင်းကြီး လည်ပတ်စေသော ရေသောက်မြစ် နှစ်ခုဖြစ်သည်။</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                            <div class="font-bold text-rose-900 text-sm">၂။ သစ္စာ (၂) ခု</div>
+                            <div class="text-xs text-slate-600 mt-1">အကြောင်းတရားများသည် <b>သမုဒယသစ္စာ</b> ဖြစ်၍၊ အကျိုးခန္ဓာတရားများသည် <b>ဒုက္ခသစ္စာ</b> ဖြစ်သည်။</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+                            <div class="font-bold text-indigo-900 text-sm">၃။ လေးခုအလွှာ (အကွက် ၄ ကွက်)</div>
+                            <div class="text-xs text-slate-600 mt-1">အတိတ်အကြောင်း၊ ပစ္စုပ္ပန်အကျိုး၊ ပစ္စုပ္ပန်အကြောင်း၊ အနာဂတ်အကျိုး ဟူ၍ အလွှာ (၄) ခု ရှိသည်။</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-200">
+                            <div class="font-bold text-cyan-900 text-sm">၄။ အခြင်းအရာ (၂၀) နှင့် အစပ် (၃) ပါး</div>
+                            <div class="text-xs text-slate-600 mt-1">တစ်ကွက်လျှင် အခြင်းအရာ (၅) ပါးစီဖြင့် ပေါင်း (၂၀) ရှိပြီး အကြောင်းနှင့်အကျိုး ဆက်စပ်ပေးသော အစပ် (၃) ခု ရှိသည်။</div>
+                        </div>
+                    </div>
+                `,
+                mogokTip: "စက်ဝိုင်းပေါ်ရှိ မည်သည့်စာသားကိုမဆို နှိပ်ကြည့်ခြင်းဖြင့် အတိတ်၊ ပစ္စုပ္ပန်၊ အနာဂတ် ကာလသုံးပါး ဆက်စပ်လည်ပတ်နေပုံကို တစ်ခုချင်း အသေးစိတ် လေ့လာနိုင်ပါသည်။"
+            },
+
+            cutoff: {
+                badge: "ဝဋ်ဖြတ်နည်း (Shortcut)",
+                badgeColor: "bg-red-100 text-red-800",
+                title: "ဝေဒနာနိရောဓာ တဏှာနိရောဓော (ပဋိစ္စသမုပ္ပါဒ် ထွက်လမ်း)",
+                subtitle: "အကွက် (၂) နှင့် အကွက် (၃) အကြား အစပ်ကို ဖြတ်တောက်ခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        သံသရာဝဋ်ဆင်းရဲမှ လွတ်မြောက်ရန် အတိတ်က ပြုခဲ့ပြီးသော <b>အဝိဇ္ဇာ၊ သင်္ခါရ</b> ကို ပြန်ပြင်၍ မရတော့ပါ။ ထို့အတူ ယခုရရှိထားသော <b>ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ</b> ကိုလည်း တားဆီး၍ မရပါ။
+                    </p>
+                    <div class="p-3.5 rounded-xl bg-red-50 border-l-4 border-red-600 my-3">
+                        <h4 class="font-bold text-red-900 text-sm mb-1">အဓိက ဖြတ်တောက်ရမည့် နေရာ</h4>
+                        <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            အကွက် (၂) ၏ အဆုံးဖြစ်သော <b>“ဝေဒနာ (ခံစားမှု)”</b> နှင့် အကွက် (၃) ၏ အစဖြစ်သော <b>“တဏှာ (တပ်မက်မှု)”</b> အကြားရှိ <b>ဒုတိယအစပ်</b> နေရာတွင် ဉာဏ်ဖြင့် ဖြတ်တောက်ရပါမည်။
+                        </p>
+                    </div>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>ဝေဒနာ ပေါ်တိုင်း:</b> သုခဝေဒနာ (ချမ်းသာ)၊ ဒုက္ခဝေဒနာ (ဆင်းရဲ)၊ ဥပေက္ခာဝေဒနာ (အလယ်အလတ်) တစ်ခုခု ပေါ်လာတိုင်း <b>“ငါခံစားနေတာ”</b> ဟု အဝိဇ္ဇာဖြင့် မတွယ်ရ။</li>
+                        <li><b>ဝိပဿနာ ရှုပုံ:</b> ပေါ်လာသော ဝေဒနာလေးသည် ဖြစ်ပြီး ပျက်သွားသော <b>အနိစ္စတရား</b> မျှသာဖြစ်ကြောင်း မဂ္ဂင်ဉာဏ်ဖြင့် ရှုမြင်လိုက်ပါ။</li>
+                        <li><b>အကျိုးဆက်:</b> ဝေဒနာချုပ်ပျက်မှုကို မြင်လျှင် <b>တဏှာ</b> မလာနိုင်တော့ဘဲ (ဝေဒနာနိရောဓာ တဏှာနိရောဓော) ဥပါဒါန်၊ ကမ္မဘဝ၊ ဇာတိ၊ ဇရာမရဏ တို့ ဆက်မဖြစ်တော့ဘဲ နိဗ္ဗာန်သို့ မျက်မှောက်ပြုနိုင်ပါသည်။</li>
+                    </ul>
+                `,
+                mogokTip: "“ဝေဒနာနောက် တဏှာမလိုက်စေနဲ့၊ ဉာဏ်လိုက်ပါစေ” — မိုးကုတ်ဆရာတော်ဘုရားကြီး၏ အနှစ်ချုပ် သြဝါဒ။"
+            },
+
+            mula: {
+                badge: "အလယ်ဗဟိုချက်",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "မူလ (၂) ဖြာ — အဝိဇ္ဇာ နှင့် တဏှာ",
+                subtitle: "သံသရာ စက်ဝိုင်းကြီး၏ အဓိက ရေသောက်မြစ် နှစ်သွယ်",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        စက်ဝိုင်းကြီး၏ အလယ်ဗဟိုတွင် တည်ရှိသော <b>အဝိဇ္ဇာ</b> နှင့် <b>တဏှာ</b> တို့သည် အတိတ်နှင့် ပစ္စုပ္ပန် ဘဝသံသရာ အဆက်ဆက်ကို မပြတ်လည်ပတ်စေသော မူလအရင်းခံ တရားနှစ်ပါး ဖြစ်ပါသည်။
+                    </p>
+                    <div class="space-y-2.5">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-indigo-950">၁။ အဝိဇ္ဇာ (အတိတ်မူလ):</span>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">သစ္စာလေးပါး အမှန်တရားကို မသိမှုကြောင့် အတိတ်ဘဝက သင်္ခါရကံများကို ပြုလုပ်စေခဲ့ပြီး ယခုပစ္စုပ္ပန် ခန္ဓာငါးပါးကို ရရှိစေခဲ့သော အရင်းခံ ဖြစ်သည်။</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-indigo-950">၂။ တဏှာ (ပစ္စုပ္ပန်မူလ):</span>
+                            <p class="text-xs sm:text-sm text-slate-700 mt-1">ယခုဘဝ ခံစားရသော ဝေဒနာအပေါ် တွယ်တာတပ်မက်မှုကြောင့် ဥပါဒါန်၊ ကမ္မဘဝ တို့ကို ဖြစ်စေပြီး နောင်အနာဂတ် ဇာတိ၊ ဇရာမရဏ တို့ကို ဆက်လက်ဖြစ်ပေါ်စေသော အရင်းခံ ဖြစ်သည်။</p>
+                        </div>
+                    </div>
+                `,
+                mogokTip: "အဝိဇ္ဇာဦးစီးရင် အတိတ်ကံကြောင့် ယခုခန္ဓာရတယ်။ တဏှာဦးစီးရင် ယခုကံကြောင့် နောင်ခန္ဓာထပ်ရမယ်။"
+            },
+
+            avijja: {
+                badge: "အင်္ဂါ (၁) • ကိလေသဝဋ်",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "အဝိဇ္ဇာ (မသိမှု / အမှန်ကို ဖုံးကွယ်ခြင်း)",
+                subtitle: "သစ္စာလေးပါးနှင့် ခန္ဓာ၏ အနိစ္စ၊ ဒုက္ခ၊ အနတ္တ သဘောကို မသိခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        <b>အဝိဇ္ဇာ</b> ဆိုသည်မှာ မသိသင့်သည်ကို သိ၍ သိသင့်သိထိုက်သော <b>ဒုက္ခသစ္စာ၊ သမုဒယသစ္စာ၊ နိရောဓသစ္စာ၊ မဂ္ဂသစ္စာ</b> တည်းဟူသော သစ္စာလေးပါး အမှန်တရားကို မသိခြင်း (မောဟ) ဖြစ်ပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li>ခန္ဓာငါးပါးသည် ဆင်းရဲခြင်းအစစ် (ဒုက္ခသစ္စာ) ဖြစ်ပါလျက် ချမ်းသာသည်၊ ကောင်းသည်၊ ငါ့ကိုယ်ငါ့ဟာ ဖြစ်သည်ဟု အထင်မှားစေသည်။</li>
+                        <li>အဝိဇ္ဇာ ဖုံးအုပ်ထားသောကြောင့် သတ္တဝါတို့သည် ကောင်းမှု၊ မကောင်းမှု ကံ (သင်္ခါရ) များကို ဘဝသာယာမှုဖြင့် ပြုလုပ်ကြခြင်း ဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "အဝိဇ္ဇာဆိုတာ တခြားမဟုတ်ဘူး၊ ကိုယ့်ခန္ဓာကြီး ဒုက္ခသစ္စာမှန်း မသိတာကို ပြောတာပါ။"
+            },
+
+            sankhara: {
+                badge: "အင်္ဂါ (၂) • ကမ္မဝဋ်",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "သင်္ခါရ (ကံပြုပြင် စေ့ဆော်မှုများ)",
+                subtitle: "အဝိဇ္ဇာ အရင်းခံဖြင့် ပြုလုပ်သော ကာယကံ၊ ဝစီကံ၊ မနောကံများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        သစ္စာမသိသော <b>အဝိဇ္ဇာ</b> အရင်းခံဖြင့် ဘဝချမ်းသာကို လိုချင်၍ ပြုလုပ်အားထုတ်သော စေတနာကံ (၃) မျိုးကို <b>သင်္ခါရ</b> ဟု ခေါ်ပါသည်။
+                    </p>
+                    <div class="space-y-2 text-sm text-slate-700">
+                        <div class="p-2.5 bg-amber-50/70 rounded-lg border border-amber-200">
+                            <b>၁။ ပုညာဘိသင်္ခါရ:</b> လူ့ချမ်းသာ၊ နတ်ချမ်းသာ ရလိုမှုဖြင့် ပြုသော ဒါန၊ သီလ၊ ကာမာဝစရ/ရူပါဝစရ ကုသိုလ်ကံများ။
+                        </div>
+                        <div class="p-2.5 bg-amber-50/70 rounded-lg border border-amber-200">
+                            <b>၂။ အပုညာဘိသင်္ခါရ:</b> လောဘ၊ ဒေါသ၊ မောဟ ဖြင့် ပြုလုပ်သော အကုသိုလ် ဒုစရိုက်ကံများ (အပါယ်လေးဘုံသို့ ပို့ဆောင်သည်)။
+                        </div>
+                        <div class="p-2.5 bg-amber-50/70 rounded-lg border border-amber-200">
+                            <b>၃။ အာနေဉ္ဇာဘိသင်္ခါရ:</b> အရူပဗြဟ္မာဘုံသို့ ရောက်စေတတ်သော အရူပါဝစရ ကုသိုလ်ဈာန်ကံများ။
+                        </div>
+                    </div>
+                `,
+                mogokTip: "အဝိဇ္ဇာမပြတ်သေးရင် ကုသိုလ်လုပ်လည်း ဘဝသစ်ရမယ့် သင်္ခါရကံ ဖြစ်သွားပါတယ်။"
+            },
+
+            vinnana: {
+                badge: "အင်္ဂါ (၃) • ဝိပါကဝဋ်",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "ဝိညာဏ် (ပဋိသန္ဓေစိတ် နှင့် သိမှုစိတ်များ)",
+                subtitle: "အတိတ်သင်္ခါရကံကြောင့် ဘဝသစ်၌ စတင်ဖြစ်ပေါ်လာသော အသိစိတ်",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        အတိတ်က ပြုခဲ့သော <b>သင်္ခါရကံ</b> ၏ အကျိုးဆက်အဖြစ် ဘဝသစ် (အမိဝမ်းတွင်း စသည်) ၌ ရှေးဦးစွာ ဖြစ်ပေါ်လာသော <b>ပဋိသန္ဓေဝိညာဏ်</b> နှင့် ဘဝတစ်လျှောက် မြင်သိစိတ်၊ ကြားသိစိတ်၊ နံသိစိတ်၊ စားသိစိတ်၊ ထိသိစိတ်၊ ကြံသိစိတ် တို့ ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဤဝိညာဏ်သည် ကိုယ်တိုင်ဖန်တီးယူ၍ မရဘဲ အတိတ်ကံ အရှိန်ကြောင့် အလိုအလျောက် အကျိုးပေး ဖြစ်ပေါ်လာသော <b>ဒုက္ခသစ္စာ</b> တရားစစ်စစ် ဖြစ်ပါသည်။
+                    </p>
+                `,
+                mogokTip: "ပဋိသန္ဓေဝိညာဏ် ဖြစ်လိုက်တာနဲ့ ခန္ဓာဇာတ်လမ်းကြီး စတင်ပါပြီ။"
+            },
+
+            namarupa: {
+                badge: "အင်္ဂါ (၄) • ဝိပါကဝဋ်",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "နာမ်ရုပ် (စိတ်စေတသိက် နှင့် ရုပ်တရားများ)",
+                subtitle: "ဝိညာဏ်နှင့်အတူ တစ်ပြိုင်နက် ဖြစ်ပေါ်လာသော ခန္ဓာကိုယ် အစိတ်အပိုင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ပဋိသန္ဓေဝိညာဏ် ဖြစ်ပေါ်သည်နှင့် တစ်ပြိုင်နက် ၎င်းကို မှီတွယ်၍ <b>နာမ်</b> နှင့် <b>ရုပ်</b> တရားတို့ ပေါင်းစပ်ဖြစ်ပေါ်လာပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>နာမ်တရား:</b> ဝိညာဏ်နှင့် ယှဉ်တွဲဖြစ်သော ဝေဒနာ (ခံစားမှု)၊ သညာ (မှတ်သားမှု)၊ စေတနာ (စေ့ဆော်မှု)၊ ဖဿ (တွေ့ထိမှု)၊ မနသိကာရ (နှလုံးသွင်းမှု) ဟူသော စေတသိက်များ။</li>
+                        <li><b>ရုပ်တရား:</b> ကံကြောင့်ဖြစ်သော ကလာပ်ရုပ်များ (ပထဝီ၊ အာပေါ၊ တေဇော၊ ဝါယော မဟာဘုတ်လေးပါးနှင့် မှီရာရုပ်များ)။</li>
+                    </ul>
+                `,
+                mogokTip: "ငါ၊ သူတစ်ပါး၊ ယောက်ျား၊ မိန်းမ မရှိပါ။ နာမ်နှင့်ရုပ် နှစ်ပါးသာ ရှိပါသည်။"
+            },
+
+            salayatana: {
+                badge: "အင်္ဂါ (၅) • ဝိပါကဝဋ်",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "သဠာယတန (အတွင်း အာယတန ခြောက်ပါး)",
+                subtitle: "ပြင်ပအာရုံများကို လက်ခံတွေ့ထိမည့် တံခါးပေါက် ခြောက်ခု",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        နာမ်ရုပ်တို့ ရင့်ကျက်ဖွံ့ဖြိုးလာသောအခါ ပြင်ပအာရုံ (၆) ပါးနှင့် ဆက်သွယ်ရန် <b>အတွင်းအာယတန (၆) ပါး</b> ဖြစ်ပေါ်လာပါသည်။
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၁။ စက္ခာယတန (မျက်စိအကြည်)</div>
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၂။ သောတာယတန (နားအကြည်)</div>
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၃။ ဃာနာယတန (နှာခေါင်းအကြည်)</div>
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၄။ ဇိဝှါယတန (လျှာအကြည်)</div>
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၅။ ကာယာယတန (ကိုယ်အကြည်)</div>
+                        <div class="p-2 bg-cyan-50 rounded-lg border border-cyan-200">၆။ မနာယတန (မနောစိတ်)</div>
+                    </div>
+                `,
+                mogokTip: "ဤတံခါးပေါက် ခြောက်ခုသည် ကိလေသာ သူခိုးများ ဝင်ထွက်ရာ နေရာများ ဖြစ်သည်။"
+            },
+
+            phassa: {
+                badge: "အင်္ဂါ (၆) • ဝိပါကဝဋ်",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "ဖဿ (တွေ့ထိမှု)",
+                subtitle: "အတွင်းအာယတန၊ ပြင်ပအာရုံ နှင့် ဝိညာဏ် သုံးခုဆုံစည်းခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        <b>သဠာယတန</b> ရှိနေသောကြောင့် ပြင်ပအာရုံများ (အဆင်း၊ အသံ၊ အနံ့၊ အရသာ၊ အတွေ့အထိ၊ ဓမ္မာရုံ) နှင့် ဆုံတွေ့တိုင်း <b>ဖဿ (တွေ့ထိမှု)</b> ဖြစ်ပေါ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဥပမာ - မျက်စိအကြည် (စက္ခု) + အဆင်းရူပါရုံ + မြင်သိစိတ် (စက္ခုဝိညာဏ်) သုံးခုပေါင်းဆုံ ထိခတ်လိုက်ခြင်းသည် <b>စက္ခုသမ္ဖဿ</b> ဖြစ်ပါသည်။ ဖဿမရှိလျှင် မည်သည့်ခံစားမှုမှ မဖြစ်ပေါ်နိုင်ပါ။
+                    </p>
+                `,
+                mogokTip: "တိုက်ဆိုင်မှု (ဖဿ) ရှိလာရင် ခံစားမှု (ဝေဒနာ) က မလွဲမသွေ လိုက်လာပါတယ်။"
+            },
+
+            vedana: {
+                badge: "အင်္ဂါ (၇) • အဓိက ဖြတ်တောက်ရန် နေရာ",
+                badgeColor: "bg-red-100 text-red-800",
+                title: "ဝေဒနာ (ခံစားမှု သုံးမျိုး)",
+                subtitle: "ဖဿကြောင့် ဖြစ်ပေါ်လာသော ခံစားမှု — သံသရာ ထွက်ပေါက်နေရာ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        <b>ဖဿ</b> ဟူသော တွေ့ထိမှုကြောင့် ခံစားမှု <b>ဝေဒနာ</b> ဖြစ်ပေါ်လာပါသည်။ ဝေဒနာ (၃) မျိုး ရှိသည်-
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1 mb-3">
+                        <li><b>သုခဝေဒနာ:</b> ချမ်းသာသာယာသော ခံစားမှု (ကောင်းတာလေး တွေ့ထိခြင်း)။</li>
+                        <li><b>ဒုက္ခဝေဒနာ:</b> ဆင်းရဲမသာယာသော ခံစားမှု (နာကျင်မှု၊ မကြိုက်တာ တွေ့ထိခြင်း)။</li>
+                        <li><b>ဥပေက္ခာဝေဒနာ:</b> မကောင်းမဆိုး အလယ်အလတ် ခံစားမှု။</li>
+                    </ul>
+                    <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-xs sm:text-sm text-red-900">
+                        <b>မိုးကုတ်ဆရာတော်ဘုရားကြီး၏ ညွှန်ကြားချက်:</b> ဝေဒနာသည် အတိတ်ကံ၏ အကျိုးဆက်မျှသာ ဖြစ်၍ တားဆီး၍ မရပါ။ သို့သော် ဝေဒနာ ဖြစ်ပြီးပျက်သွားသည်ကို <b>ဝိပဿနာဉာဏ်</b> ဖြင့် ရှုမြင်နိုင်လျှင် နောက်ဆက်တွဲ <b>တဏှာ</b> မဖြစ်တော့ဘဲ ဝဋ်ပြတ်ပါသည်။
+                    </div>
+                `,
+                mogokTip: "ဝေဒနာပေါ်တိုင်း ဖြစ်ပျက်ရှုပါ။ ဝေဒနာချုပ်ရင် တဏှာချုပ်ပါတယ်။"
+            },
+
+            tanha: {
+                badge: "အင်္ဂါ (၈) • ကိလေသဝဋ်",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "တဏှာ (တပ်မက်တွယ်တာမှု / လောဘ)",
+                subtitle: "ဝေဒနာကို အကြောင်းပြု၍ ဖြစ်ပေါ်လာသော ပစ္စုပ္ပန် မူလတရား",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ခံစားမှု <b>ဝေဒနာ</b> ပေါ်လာသောအခါ ဖြစ်ပျက်မရှုဘဲ အဝိဇ္ဇာဖုံးနေပါက <b>တဏှာ (လိုချင်တပ်မက်မှု)</b> ဖြစ်ပေါ်လာပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>သုခဝေဒနာ ပေါ်လျှင်:</b> ထိုချမ်းသာမှုလေးကို နှစ်သက်တွယ်တာသော တဏှာ ဖြစ်သည်။</li>
+                        <li><b>ဒုက္ခဝေဒနာ ပေါ်လျှင်:</b> ထိုဆင်းရဲမှ လွတ်မြောက်ပြီး ချမ်းသာကို တောင့်တသော တဏှာ ဖြစ်သည်။</li>
+                        <li><b>ဥပေက္ခာဝေဒနာ ပေါ်လျှင်:</b> ငြိမ်သက်မှုလေးကို သာယာသော တဏှာ ဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "တဏှာ ဖြစ်လိုက်တာနဲ့ နောင်ဘဝ ဇာတိမျိုးစေ့ စတင်အညှောင့်ပေါက်ပါပြီ။"
+            },
+
+            upadana: {
+                badge: "အင်္ဂါ (၉) • ကိလေသဝဋ်",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "ဥပါဒါန် (ပြင်းထန်စွာ ဆုပ်ကိုင်စွဲလမ်းမှု)",
+                subtitle: "တဏှာ ရင့်သန်အားကောင်းလာပြီး လက်မလွှတ်တမ်း စွဲလမ်းခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        သာမန်လိုချင်မှု (တဏှာ) မှ အဆင့်တက်၍ မရမနေ ဆုပ်ကိုင်စွဲလမ်းခြင်းကို <b>ဥပါဒါန်</b> ဟု ခေါ်ပါသည်။ ဥပါဒါန် (၄) မျိုး ရှိသည်-
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>ကာမုပါဒါန်:</b> အဆင်း၊ အသံ၊ အနံ့၊ အရသာ၊ အတွေ့အထိ ကာမဂုဏ်အာရုံတို့၌ ပြင်းစွာစွဲလမ်းမှု။</li>
+                        <li><b>ဒိဋ္ဌုပါဒါန်:</b> မှားယွင်းသော အယူဝါဒများကို စွဲလမ်းမှု။</li>
+                        <li><b>သီလဗ္ဗတုပါဒါန်:</b> နိဗ္ဗာန်ရောက်ကြောင်း မဟုတ်သော အကျင့်မှားများကို စွဲလမ်းမှု။</li>
+                        <li><b>အတ္တဝါဒုပါဒါန်:</b> ခန္ဓာငါးပါးကို “ငါ၊ ငါ့ကိုယ်၊ ငါ့ဟာ” ဟု အတ္တစွဲဖြင့် ပြင်းထန်စွာ စွဲလမ်းမှု။</li>
+                    </ul>
+                `,
+                mogokTip: "တဏှာက ရေလောင်းပေးလိုက်တော့ ဥပါဒါန်ဆိုတဲ့ အမြစ်ကြီး ခိုင်သွားတာပါ။"
+            },
+
+            bhava: {
+                badge: "အင်္ဂါ (၁၀) • ကမ္မဝဋ်",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "ကမ္မဘဝ (ဘဝသစ်ဖြစ်စေမည့် ကံအင်အား)",
+                subtitle: "တဏှာ၊ ဥပါဒါန် တို့ဖြင့် ပြုလုပ်သော ကာယကံ၊ ဝစီကံ၊ မနောကံများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        <b>ဥပါဒါန်</b> ဟူသော စွဲလမ်းမှုကြောင့် လိုချင်ရာရဖို့ ကိုယ်ဖြင့်ပြုခြင်း၊ နှုတ်ဖြင့်ပြောခြင်း၊ စိတ်ဖြင့်ကြံစည်ခြင်း တည်းဟူသော <b>ကမ္မဘဝ</b> အလုပ်များကို ပြုလုပ်ကြပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        အတိတ်က <b>သင်္ခါရ</b> နှင့် ယခုပစ္စုပ္ပန်က <b>ကမ္မဘဝ</b> သည် သဘောတရားအားဖြင့် အတူတူပင် ဖြစ်သည် (ကံပြုမှု ဖြစ်သည်)။ ဤကမ္မဘဝသည် နောင်ဘဝ <b>ဥပပတ္တိဘဝ (ဇာတိ)</b> ကို ဖြစ်စေမည့် တိုက်ရိုက်အကြောင်းတရား ဖြစ်ပါသည်။
+                    </p>
+                `,
+                mogokTip: "လိုချင်လို့ (တဏှာ) စွဲလမ်းပြီး (ဥပါဒါန်) ကြိုးစားလုပ်လိုက်တာ (ကမ္မဘဝ) ဟာ နောင်ဘဝ ခန္ဓာအသစ် ရဖို့ပါပဲ။"
+            },
+
+            jati: {
+                badge: "အင်္ဂါ (၁၁) • ဝိပါကဝဋ်",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "ဇာတိ / ဥပပတ္တိဘဝ (ဘဝသစ်၌ မွေးဖွားဖြစ်ပေါ်ခြင်း)",
+                subtitle: "ကမ္မဘဝကြောင့် နောင်အနာဂတ်၌ ခန္ဓာငါးပါး အသစ်တစ်ဖန် ဖြစ်ပေါ်လာခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ယခုပစ္စုပ္ပန်၌ ပြုလုပ်လိုက်သော <b>ကမ္မဘဝ</b> ကံအရှိန်ကြောင့် နောင်အနာဂတ်ကာလ၌ ဘုံတစ်ခုခုတွင် <b>ပဋိသန္ဓေတည်နေ မွေးဖွားရခြင်း (ဇာတိ / ဥပပတ္တိဘဝ)</b> ဖြစ်ပေါ်လာပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဇာတိဟူသည် လူဖြစ်ခြင်း၊ နတ်ဖြစ်ခြင်း၊ ဗြဟ္မာဖြစ်ခြင်း၊ အပါယ်လေးဘုံသား ဖြစ်ခြင်း စသည့် <b>ခန္ဓာငါးပါး အသစ်ရရှိခြင်း</b> ပင် ဖြစ်ပါသည်။ ခန္ဓာရသည်နှင့် တစ်ပြိုင်နက် ဒုက္ခသစ္စာ အစစ်ကို ရရှိလိုက်ခြင်း ဖြစ်သည်။
+                    </p>
+                `,
+                mogokTip: "ဇာတိ (မွေးဖွားခြင်း) ရှိရင် နောက်က အို၊ နာ၊ သေ က မလွဲမသွေ လိုက်လာပါပြီ။"
+            },
+
+            jaramarana: {
+                badge: "အင်္ဂါ (၁၂) • ဝိပါကဝဋ်",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "ဇရာ မရဏ (အိုခြင်း၊ နာခြင်း၊ သေခြင်း နှင့် သောကပရိဒေဝ)",
+                subtitle: "ဇာတိကြောင့် မလွဲမသွေ ကြုံတွေ့ရမည့် အနာဂတ် ဆင်းရဲဒုက္ခများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        <b>ဇာတိ</b> ဟူသော မွေးဖွားခြင်း ရှိလာသည်နှင့် တစ်ပြိုင်နက် မည်သူမျှ ရှောင်လွှဲ၍ မရသော အကျိုးဆက်မှာ <b>ဇရာ (ရင့်ရော်အိုမင်းခြင်း)</b> နှင့် <b>မရဏ (သေဆုံးပျက်စီးခြင်း)</b> ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ထို့အတူ သောက (စိုးရိမ်ပူဆွေးခြင်း)၊ ပရိဒေဝ (ငိုကြွေးမြည်တမ်းခြင်း)၊ ဒုက္ခ (ကိုယ်ဆင်းရဲခြင်း)၊ ဒေါမနဿ (စိတ်ဆင်းရဲခြင်း)၊ ဥပါယာသ (ပြင်းစွာပင်ပန်းခြင်း) တို့သည်လည်း ဇာတိကို အကြောင်းပြု၍ ဖြစ်ပေါ်လာကြပြီး သံသရာစက်ဝိုင်းကြီး တစ်ပတ်ပြန်လည်စေပါသည်။
+                    </p>
+                `,
+                mogokTip: "အို၊ နာ၊ သေ ကို ကြောက်ရင် ဇာတိမဖြစ်အောင် လုပ်ရမယ်။ ဇာတိမဖြစ်ချင်ရင် ကမ္မဘဝ၊ ဥပါဒါန်၊ တဏှာ ကို ဝေဒနာမှာ ဖြတ်ရပါမယ်။"
+            },
+
+            // Quadrants (အကွက် ၁, ၂, ၃, ၄)
+            q1: {
+                badge: "အကွက် (၁) • အတိတ်အကြောင်းတလွှာ",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "အကွက် (၁) — လွန်လေပြီးသော အတိတ်အကြောင်းတလွှာ",
+                subtitle: "သမုဒယသစ္စာ • အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        စက်ဝိုင်း၏ ညာဘက်အပေါ်ခြမ်း (အကွက် ၁) သည် <b>လွန်လေပြီးသော အတိတ်ကာလ</b> က ကျွန်ုပ်တို့ ပြုလုပ်ခဲ့သော အကြောင်းတရားများကို ပြသပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>အဓိက အင်္ဂါ:</b> အဝိဇ္ဇာ နှင့် သင်္ခါရ။</li>
+                        <li><b>အခြင်းအရာ (၅) ပါး:</b> အတိတ်က အဝိဇ္ဇာ၊ သင်္ခါရ ပြုလုပ်စဉ်ကပင် တဏှာ၊ ဥပါဒါန်၊ ဘဝ တို့ပါ အတူပါဝင်ခဲ့သဖြင့် အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး ရှိသည်ဟု ဆိုသည်။</li>
+                        <li><b>သစ္စာအဖွဲ့:</b> ဤအကွက်ရှိ တရားအားလုံးသည် ဆင်းရဲခြင်း၏ အကြောင်းရင်း <b>သမုဒယသစ္စာ</b> ဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "အကွက် (၁) သည် ပြီးခဲ့ပြီးသော အတိတ်ဖြစ်၍ ပြန်ပြင်၍ မရတော့ပါ။"
+            },
+
+            q2: {
+                badge: "အကွက် (၂) • ပစ္စုပ္ပန်အကျိုးတလွှာ",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "အကွက် (၂) — ယခုပစ္စုပ္ပန် အကျိုးတလွှာ (လက်ရှိခန္ဓာ)",
+                subtitle: "ဒုက္ခသစ္စာ • ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        စက်ဝိုင်း၏ ညာဘက်အောက်ခြမ်း (အကွက် ၂) သည် အတိတ်က အဝိဇ္ဇာ၊ သင်္ခါရ ကံကြောင့် <b>ယခုပစ္စုပ္ပန်ကာလ</b> ၌ ကျွန်ုပ်တို့ ရရှိခံစားနေရသော ခန္ဓာငါးပါး အကျိုးတရားများ ဖြစ်ပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>အခြင်းအရာ (၅) ပါး:</b> ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ။</li>
+                        <li><b>သစ္စာအဖွဲ့:</b> ဤခန္ဓာငါးပါးသည် ဆင်းရဲခြင်းအမှန် <b>ဒုက္ခသစ္စာ</b> ဖြစ်သည်။</li>
+                        <li><b>ဝိပဿနာ ရှုကွက်:</b> ဤအကွက် (၂) သည် ယခုလက်ရှိ ထင်ရှားရှိနေသော ခန္ဓာဖြစ်၍ ဝိပဿနာဉာဏ်ဖြင့် ဖြစ်ပျက်ရှုရမည့် အဓိက နေရာဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "ယခုရထားတဲ့ ခန္ဓာကြီးဟာ အကွက် (၂) ဒုက္ခသစ္စာ အကျိုးတရား သက်သက်ပါ။"
+            },
+
+            q3: {
+                badge: "အကွက် (၃) • ပစ္စုပ္ပန်အကြောင်းတလွှာ",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "အကွက် (၃) — ယခုဖြစ်ဆဲ ပစ္စုပ္ပန်အကြောင်းတလွှာ",
+                subtitle: "သမုဒယသစ္စာ • ပစ္စုပ္ပန်အကြောင်း အခြင်းအရာ (၅) ပါး",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        စက်ဝိုင်း၏ ဘယ်ဘက်အောက်ခြမ်း (အကွက် ၃) သည် ယခုဘဝ ဝေဒနာကို ခံစားရင်း အသစ်ထပ်မံ ပြုလုပ်နေသော <b>ပစ္စုပ္ပန် အကြောင်းတရားများ</b> ဖြစ်ပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>အဓိက အင်္ဂါ:</b> တဏှာ၊ ဥပါဒါန်၊ ကမ္မဘဝ။</li>
+                        <li><b>အခြင်းအရာ (၅) ပါး:</b> တဏှာ၊ ဥပါဒါန်၊ ကမ္မဘဝ တို့ ဖြစ်ပေါ်ရာတွင် အဝိဇ္ဇာနှင့် သင်္ခါရ တို့ပါ အတူယှဉ်တွဲ ပါဝင်နေသဖြင့် အခြင်းအရာ (၅) ပါး ဖြစ်သည်။</li>
+                        <li><b>သစ္စာအဖွဲ့:</b> နောင်ဘဝ ဒုက္ခသစ္စာကို ဖြစ်စေမည့် <b>သမုဒယသစ္စာ</b> ဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "အကွက် (၃) မကူးအောင် ဝေဒနာမှာ သတိနဲ့ ဉာဏ်ကပ်ပြီး ဖြတ်တောက်ရပါမယ်။"
+            },
+
+            q4: {
+                badge: "အကွက် (၄) • အနာဂတ်အကျိုးတလွှာ",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "အကွက် (၄) — နောင်ဖြစ်လတ္တံ့ အနာဂတ်အကျိုးတလွှာ",
+                subtitle: "ဒုက္ခသစ္စာ • အနာဂတ်အကျိုး အခြင်းအရာ (၅) ပါး",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        စက်ဝိုင်း၏ ဘယ်ဘက်အပေါ်ခြမ်း (အကွက် ၄) သည် အကွက် (၃) မှ တဏှာ၊ ဥပါဒါန်၊ ကမ္မဘဝ တို့ကို မဖြတ်တောက်နိုင်ပါက <b>နောင်ဖြစ်လတ္တံ့သော အနာဂတ်ဘဝ</b> ၌ ရရှိမည့် အကျိုးတရားများ ဖြစ်ပါသည်။
+                    </p>
+                    <ul class="list-disc list-inside text-sm text-slate-700 space-y-1.5">
+                        <li><b>အဓိက အင်္ဂါ:</b> ဇာတိ (ဥပပတ္တိဘဝ) နှင့် ဇရာ မရဏ။</li>
+                        <li><b>အခြင်းအရာ (၅) ပါး:</b> နောင်ဘဝ ဇာတိရလျှင် ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ ဟူသော အကျိုးတရား (၅) ပါးကိုပင် တစ်ဖန် ပြန်ရမည် ဖြစ်သည်။</li>
+                        <li><b>သစ္စာအဖွဲ့:</b> နောင်ရမည့် <b>ဒုက္ခသစ္စာ</b> ခန္ဓာအသစ် ဖြစ်သည်။</li>
+                    </ul>
+                `,
+                mogokTip: "အကွက် (၃) ကို ဖြတ်နိုင်လျှင် အကွက် (၄) ဇာတိ၊ ဇရာမရဏ အလိုလို ချုပ်ငြိမ်းပါသည်။"
+            },
+
+            // Three Connections (အစပ် ၃ ပါး)
+            asat1: {
+                badge: "အစပ် (၁) • ညာဘက်အလယ်",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "ပထမအစပ် — အတိတ်အကြောင်း နှင့် ပစ္စုပ္ပန်အကျိုး အစပ်",
+                subtitle: "သင်္ခါရ (အကွက် ၁) နှင့် ဝိညာဏ် (အကွက် ၂) ဆက်စပ်ခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        လွန်လေပြီးသော အတိတ်ဘဝက ပြုခဲ့သော <b>သင်္ခါရ (ကံ)</b> နှင့် ယခုပစ္စုပ္ပန်ဘဝ၏ အစဖြစ်သော <b>ပဋိသန္ဓေဝိညာဏ်</b> တို့ ဆက်စပ်ပေးသော နေရာ ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဤအစပ်သည် <b>အကြောင်း (သမုဒယသစ္စာ)</b> နှင့် <b>အကျိုး (ဒုက္ခသစ္စာ)</b> ကို ဆက်စပ်ပေးခြင်း ဖြစ်သည်။ ဤအစပ်သည် ဖြစ်ပြီးခဲ့ပြီ ဖြစ်သောကြောင့် ပြန်ဖြတ်၍ မရတော့ပါ။
+                    </p>
+                `,
+                mogokTip: "အတိတ်က သင်္ခါရနဲ့ ယခု ပဋိသန္ဓေဝိညာဏ် ဆက်ပြီးသွားပြီမို့ ဒီနေရာမှာ ဖြတ်လို့ မရတော့ပါ။"
+            },
+
+            asat2: {
+                badge: "အစပ် (၂) • အောက်ဘက်အလယ် (အရေးအကြီးဆုံး)",
+                badgeColor: "bg-red-100 text-red-800",
+                title: "ဒုတိယအစပ် — ပစ္စုပ္ပန်အကျိုး နှင့် ပစ္စုပ္ပန်အကြောင်း အစပ်",
+                subtitle: "ဝေဒနာ (အကွက် ၂) နှင့် တဏှာ (အကွက် ၃) ဆက်စပ်ခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ယခုပစ္စုပ္ပန် အကျိုးတရား၏ အဆုံးဖြစ်သော <b>ဝေဒနာ (ခံစားမှု)</b> နှင့် ပစ္စုပ္ပန် အကြောင်းတရား၏ အစဖြစ်သော <b>တဏှာ (တပ်မက်မှု)</b> တို့ ဆက်စပ်သော နေရာ ဖြစ်ပါသည်။
+                    </p>
+                    <div class="p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-900">
+                        <b>တရားအားထုတ်ရမည့် နေရာ:</b> ဤဒုတိယအစပ်သည် လက်ရှိပစ္စုပ္ပန် တည့်တည့် ဖြစ်သောကြောင့် ဝေဒနာပေါ်တိုင်း ဖြစ်ပျက်ရှု၍ <b>တဏှာမကူးအောင် ဖြတ်တောက်နိုင်သော တစ်ခုတည်းသော ထွက်ပေါက်</b> ဖြစ်ပါသည်။
+                    </div>
+                `,
+                mogokTip: "ဒီအစပ် (ဝေဒနာနဲ့ တဏှာကြား) ကို ဝိပဿနာဉာဏ်နဲ့ ဖြတ်နိုင်ရင် သံသရာ ပြတ်ပါပြီ။"
+            },
+
+            asat3: {
+                badge: "အစပ် (၃) • ဘယ်ဘက်အလယ်",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "တတိယအစပ် — ပစ္စုပ္ပန်အကြောင်း နှင့် အနာဂတ်အကျိုး အစပ်",
+                subtitle: "ကမ္မဘဝ (အကွက် ၃) နှင့် ဇာတိ (အကွက် ၄) ဆက်စပ်ခြင်း",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-3">
+                        ယခုပစ္စုပ္ပန်၌ ပြုလုပ်လိုက်သော <b>ကမ္မဘဝ (ကံ)</b> နှင့် နောင်အနာဂတ်ဘဝ၌ ဖြစ်ပေါ်လာမည့် <b>ဇာတိ (ပဋိသန္ဓေ)</b> တို့ ဆက်စပ်ပေးသော နေရာ ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ကမ္မဘဝ မြောက်သွားလျှင် အကျိုးပေးသော ဇာတိကို မည်သူမျှ တားဆီး၍ မရတော့ပါ။ ထို့ကြောင့် ကမ္မဘဝ အထိ မရောက်စေဘဲ ဒုတိယအစပ် (ဝေဒနာနှင့် တဏှာကြား) ၌ပင် ကြိုတင်ဖြတ်တောက်ရခြင်း ဖြစ်သည်။
+                    </p>
+                `,
+                mogokTip: "ကမ္မဘဝ ဖြစ်သွားရင် ဇာတိနဲ့ ဆက်ဖို့ သေချာသွားပါပြီ။"
+            },
+
+            // Vatta (ဝဋ် ၃ ပါး)
+            kilesa_vatta: {
+                badge: "ဝဋ် (၃) ပါး • အပူအလောင်",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "ကိလေသဝဋ် (၃) ပါး — အဝိဇ္ဇာ၊ တဏှာ၊ ဥပါဒါန်",
+                subtitle: "စိတ်ကို ပူလောင်ညစ်နွမ်းစေပြီး ကံပြုစေသော အတွင်းရန်သူများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-2">
+                        ပဋိစ္စသမုပ္ပါဒ် အင်္ဂါ (၁၂) ပါးကို ဝဋ် (၃) ပါးဖြင့် ချုံ့လိုက်သောအခါ <b>အဝိဇ္ဇာ၊ တဏှာ၊ ဥပါဒါန်</b> သုံးပါးသည် <b>ကိလေသဝဋ်</b> ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ကိလေသဝဋ် လည်ပတ်နေသမျှ ကာလပတ်လုံး သတ္တဝါတို့သည် ကမ္မဝဋ် (ကံပြုမှု) ကို မရပ်မနား ပြုလုပ်နေကြမည် ဖြစ်သည်။
+                    </p>
+                `,
+                mogokTip: "ကိလေသဝဋ် ပြတ်မှ ကမ္မဝဋ် နဲ့ ဝိပါကဝဋ် တို့ ပြတ်ငြိမ်းပါမယ်။"
+            },
+
+            kamma_vatta: {
+                badge: "ဝဋ် (၃) ပါး • ကံအလုပ်",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "ကမ္မဝဋ် (၂) ပါး — သင်္ခါရ နှင့် ကမ္မဘဝ",
+                subtitle: "ကိလေသာကြောင့် ပြုလုပ်အားထုတ်သော ကုသိုလ်၊ အကုသိုလ် ကံများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-2">
+                        အတိတ်က ပြုခဲ့သော <b>သင်္ခါရ</b> နှင့် ယခုပစ္စုပ္ပန်၌ ပြုနေသော <b>ကမ္မဘဝ</b> နှစ်ပါးသည် <b>ကမ္မဝဋ်</b> ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဤကမ္မဝဋ် နှစ်ပါးသည် ဘဝသစ် ခန္ဓာ (ဝိပါကဝဋ်) ကို ဖြစ်ပေါ်စေသော မျိုးစေ့များ ဖြစ်ကြသည်။
+                    </p>
+                `,
+                mogokTip: "ကမ္မဝဋ် ရှိနေသရွေ့ ဝိပါကဝဋ် ခန္ဓာအသစ် ထပ်ရနေဦးမှာပါ။"
+            },
+
+            vipaka_vatta: {
+                badge: "ဝဋ် (၃) ပါး • အကျိုးခန္ဓာ",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "ဝိပါကဝဋ် (၈) ပါး — ခန္ဓာအကျိုးတရားများ",
+                subtitle: "ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ၊ ဇာတိ (ဥပပတ္တိဘဝ)၊ ဇရာမရဏ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed mb-2">
+                        ကမ္မဝဋ် (ကံ) ကြောင့် အကျိုးပေး ဖြစ်ပေါ်လာသော ခန္ဓာကိုယ် အစိတ်အပိုင်းနှင့် ခံစားမှု အားလုံးသည် <b>ဝိပါကဝဋ် (၈) ပါး</b> ဖြစ်ပါသည်။
+                    </p>
+                    <p class="text-sm text-slate-700">
+                        ဝိပါကဝဋ် ခန္ဓာကို ရရှိပြီးနောက် ဉာဏ်မဦးစီးဘဲ မသိမှု (အဝိဇ္ဇာ) ဖုံးလွှမ်းလိုက်သောအခါ <b>ကိလေသဝဋ်</b> ပြန်လည်စတင်ပြီး ဝဋ်သုံးပါး ရဟတ်ချာချာ လည်နေပါတော့သည်။
+                    </p>
+                `,
+                mogokTip: "ကိလေသဝဋ် $\\rightarrow$ ကမ္မဝဋ် $\\rightarrow$ ဝိပါကဝဋ် ဟူ၍ သံသရာရဟတ် လည်နေခြင်း ဖြစ်သည်။"
+            },
+
+            // Sacca & Time helpers
+            samudaya_sacca: {
+                badge: "သစ္စာ (၂) ခု • အကြောင်းသစ္စာ",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "သမုဒယသစ္စာ (ဆင်းရဲခြင်း၏ အကြောင်းရင်း အမှန်တရား)",
+                subtitle: "အကွက် (၁) နှင့် အကွက် (၃) ရှိ အကြောင်းတရားများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed">
+                        အတိတ်အကြောင်း (အဝိဇ္ဇာ၊ သင်္ခါရ) နှင့် ပစ္စုပ္ပန်အကြောင်း (တဏှာ၊ ဥပါဒါန်၊ ကမ္မဘဝ) တို့သည် ခန္ဓာဒုက္ခကို ဖြစ်ပေါ်စေသော အကြောင်းရင်း <b>သမုဒယသစ္စာ</b> များ ဖြစ်ကြပါသည်။ မဂ်ဉာဏ်ဖြင့် ပယ်သတ်ရမည့် တရားများ ဖြစ်သည်။
+                    </p>
+                `,
+                mogokTip: "သမုဒယသစ္စာသည် ပယ်ရမည့် (ပဟာတဗ္ဗ) တရား ဖြစ်ပါသည်။"
+            },
+
+            dukkha_sacca: {
+                badge: "သစ္စာ (၂) ခု • အကျိုးသစ္စာ",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "ဒုက္ခသစ္စာ (ဆင်းရဲခြင်း အမှန်တရား)",
+                subtitle: "အကွက် (၂) နှင့် အကွက် (၄) ရှိ ခန္ဓာအကျိုးတရားများ",
+                description: `
+                    <p class="text-slate-700 leading-relaxed">
+                        ပစ္စုပ္ပန်အကျိုး (ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ) နှင့် အနာဂတ်အကျိုး (ဇာတိ၊ ဇရာမရဏ) တို့သည် မပြတ်ဖြစ်ပျက် နှိပ်စက်ခံနေရသော <b>ဒုက္ခသစ္စာ</b> အစစ်များ ဖြစ်ကြပါသည်။ ဝိပဿနာဉာဏ်ဖြင့် ပိုင်းခြားသိမြင်ရမည့် တရားများ ဖြစ်သည်။
+                    </p>
+                `,
+                mogokTip: "ဒုက္ခသစ္စာသည် ပိုင်းခြားသိရမည့် (ပရိညေယျ) တရား ဖြစ်ပါသည်။"
+            },
+
+            q1_factors: {
+                badge: "အခြင်းအရာ (၂၀) • အပိုင်း (၁)",
+                badgeColor: "bg-amber-100 text-amber-900",
+                title: "အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး",
+                subtitle: "အဝိဇ္ဇာ၊ သင်္ခါရ၊ တဏှာ၊ ဥပါဒါန်၊ ဘဝ",
+                description: `<p class="text-slate-700 leading-relaxed">အတိတ်ဘဝက သင်္ခါရကံကို ပြုလုပ်စဉ်ကပင် အဝိဇ္ဇာဖုံးလွှမ်းမှု၊ ဘဝကိုတပ်မက်သော တဏှာ၊ စွဲလမ်းသော ဥပါဒါန် နှင့် ကံစေတနာ (ဘဝ) တို့ ငါးပါးလုံး အတူပါဝင်ခဲ့သောကြောင့် အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး ရှိပါသည်။</p>`,
+                mogokTip: "အတိတ်အကြောင်း (၅) ပါးကြောင့် ယခု ပစ္စုပ္ပန်အကျိုး (၅) ပါး ဖြစ်ပေါ်လာရသည်။"
+            },
+            q2_factors: {
+                badge: "အခြင်းအရာ (၂၀) • အပိုင်း (၂)",
+                badgeColor: "bg-cyan-100 text-cyan-900",
+                title: "ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး",
+                subtitle: "ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ",
+                description: `<p class="text-slate-700 leading-relaxed">အတိတ်အကြောင်း (၅) ပါးကြောင့် ယခုဘဝ၌ ရရှိထားသော အကျိုးခန္ဓာတရား (၅) ပါး ဖြစ်သည်။ ဤငါးပါးသည် နေ့စဉ် မြင်တိုင်း၊ ကြားတိုင်း၊ စားတိုင်း၊ ထိတိုင်း ဖြစ်ပျက်နေသော ခန္ဓာဖြစ်စဉ် ဖြစ်သည်။</p>`,
+                mogokTip: "ဒီအကျိုး (၅) ပါးထဲက ဝေဒနာအဆုံးမှာ ဉာဏ်နဲ့ ဖြတ်ရပါမယ်။"
+            },
+            q3_factors: {
+                badge: "အခြင်းအရာ (၂၀) • အပိုင်း (၃)",
+                badgeColor: "bg-rose-100 text-rose-900",
+                title: "ပစ္စုပ္ပန်အကြောင်း အခြင်းအရာ (၅) ပါး",
+                subtitle: "တဏှာ၊ ဥပါဒါန်၊ ဘဝ၊ အဝိဇ္ဇာ၊ သင်္ခါရ",
+                description: `<p class="text-slate-700 leading-relaxed">ယခုဘဝ ဝေဒနာအပေါ် တဏှာ၊ ဥပါဒါန် ဖြစ်၍ ကမ္မဘဝ ကံပြုလုပ်သောအခါ သစ္စာမသိသော အဝိဇ္ဇာနှင့် စေ့ဆော်သော သင်္ခါရ တို့ပါ အတူပါဝင်သဖြင့် ပစ္စုပ္ပန်အကြောင်း အခြင်းအရာ (၅) ပါး ဖြစ်သည်။</p>`,
+                mogokTip: "ယခုပြုနေတဲ့ အကြောင်း (၅) ပါးကြောင့် နောင်အနာဂတ်အကျိုး (၅) ပါး ထပ်ဖြစ်ဦးမယ်။"
+            },
+            q4_factors: {
+                badge: "အခြင်းအရာ (၂၀) • အပိုင်း (၄)",
+                badgeColor: "bg-indigo-100 text-indigo-900",
+                title: "အနာဂတ်အကျိုး အခြင်းအရာ (၅) ပါး",
+                subtitle: "ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ (ဇာတိ၊ ဇရာမရဏ)",
+                description: `<p class="text-slate-700 leading-relaxed">နောင်ဘဝ ဇာတိရလျှင် ယခုဘဝကဲ့သို့ပင် ဝိညာဏ်၊ နာမ်ရုပ်၊ သဠာယတန၊ ဖဿ၊ ဝေဒနာ ဟူသော အကျိုး (၅) ပါးကို ပြန်ရပြီး အို၊ နာ၊ သေ (ဇရာမရဏ) ဒုက္ခနှင့် ကြုံတွေ့ရဦးမည် ဖြစ်သည်။</p>`,
+                mogokTip: "အကွက် (၁+၂+၃+၄) တစ်ကွက်လျှင် (၅) ပါးစီဖြင့် ပေါင်း အခြင်းအရာ (၂၀) ဖြစ်ပါသည်။"
+            },
+            past_time: {
+                badge: "ကာလ (၃) ပါး • အတိတ်",
+                badgeColor: "bg-slate-100 text-slate-800",
+                title: "လွန်လေပြီးသော အတိတ်ကာလ",
+                subtitle: "အဝိဇ္ဇာ နှင့် သင်္ခါရ ဖြစ်ပွားခဲ့သော ကာလ",
+                description: `<p class="text-slate-700 leading-relaxed">ယခုဘဝ ပဋိသန္ဓေ မတိုင်မီ လွန်လေပြီးသော ဘဝဟောင်းကာလ ဖြစ်သည်။ ထိုကာလက ပြုခဲ့သော အဝိဇ္ဇာ၊ သင်္ခါရ အကြောင်းတရားများကြောင့် ယခုဘဝ ဖြစ်ပေါ်လာရသည်။</p>`,
+                mogokTip: "အတိတ်ကာလကို ပြန်သွား၍ မရတော့ပါ။"
+            },
+            present_time: {
+                badge: "ကာလ (၃) ပါး • ပစ္စုပ္ပန်",
+                badgeColor: "bg-slate-100 text-slate-800",
+                title: "ယခုဖြစ်ဆဲ ပစ္စုပ္ပန်ကာလ",
+                subtitle: "အကွက် (၂) အကျိုးခံစားမှု နှင့် အကွက် (၃) အကြောင်းသစ်ပြုမှု ကာလ",
+                description: `<p class="text-slate-700 leading-relaxed">ယခု လက်ရှိအသက်ရှင် နေထိုင်နေသော ကာလဖြစ်သည်။ ဤကာလတွင် အတိတ်ကံအကျိုး (ဝိညာဏ်မှ ဝေဒနာထိ) ကို ခံစားနေရသကဲ့သို့ အနာဂတ်အတွက် အကြောင်းသစ် (တဏှာ၊ ဥပါဒါန်၊ ကမ္မဘဝ) ကိုလည်း ဖန်တီးနေသော အရေးကြီးဆုံး ကာလ ဖြစ်သည်။</p>`,
+                mogokTip: "နိဗ္ဗာန်ရောက်ကြောင်း တရားအားထုတ်ရန် ဤပစ္စုပ္ပန်ကာလ တစ်ခုသာ အခွင့်အရေး ရှိပါသည်။"
+            },
+            future_time: {
+                badge: "ကာလ (၃) ပါး • အနာဂတ်",
+                badgeColor: "bg-slate-100 text-slate-800",
+                title: "နောင်ဖြစ်လတ္တံ့ အနာဂတ်ကာလ",
+                subtitle: "ဇာတိ နှင့် ဇရာမရဏ ဖြစ်ပေါ်မည့် ကာလ",
+                description: `<p class="text-slate-700 leading-relaxed">ယခုဘဝ စုတေပြီးနောက် နောင်ဖြစ်ပေါ်လာမည့် ဘဝသစ်ကာလ ဖြစ်သည်။ ယခုပစ္စုပ္ပန်၌ တဏှာ၊ ဥပါဒါန် ကို မဂ်ဉာဏ်ဖြင့် အမြစ်ဖြတ်နိုင်ပါက အနာဂတ်ကာလ ဇာတိဒုက္ခ ချုပ်ငြိမ်းမည် ဖြစ်သည်။</p>`,
+                mogokTip: "အနာဂတ်ကောင်းချင်ရင် ယခု ပစ္စုပ္ပန်မှာ ဝိပဿနာ ရှုမှတ်ပါ။"
+            }
+        };
+
+        // Ordered sequence for Next / Previous step navigation
+        const stepSequence = [
+            'overview', 'mula', 'q1', 'avijja', 'sankhara', 'asat1',
+            'q2', 'vinnana', 'namarupa', 'salayatana', 'phassa', 'vedana',
+            'asat2', 'cutoff', 'q3', 'tanha', 'upadana', 'bhava',
+            'asat3', 'q4', 'jati', 'jaramarana'
+        ];
+        let currentIndex = 0;
+
+        function renderDetail(key) {
+            const item = knowledgeBase[key] || knowledgeBase['overview'];
+            const idx = stepSequence.indexOf(key);
+            if (idx !== -1) currentIndex = idx;
+
+            const container = document.getElementById('detail-content');
+            container.innerHTML = `
+                <div class="animate-fadeIn">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${item.badgeColor} mb-2">
+                        ${item.badge}
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-bold text-indigo-950 leading-snug">
+                        ${item.title}
+                    </h2>
+                    <p class="text-xs sm:text-sm font-medium text-amber-700 mt-1 pb-3 border-b border-slate-100">
+                        ${item.subtitle}
+                    </p>
+                    <div class="mt-3 text-sm leading-relaxed">
+                        ${item.description}
+                    </div>
+                    <div class="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300/80 flex items-start gap-2.5">
+                        <span class="text-lg leading-none">💡</span>
+                        <div class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">
+                            ${item.mogokTip}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectTopic(key) {
+            renderDetail(key);
+            // On mobile, smoothly scroll down to detail card if needed
+            if (window.innerWidth < 1024) {
+                document.getElementById('detail-content').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function showOverview() {
+            selectTopic('overview');
+        }
+
+        function showCutoffGuide() {
+            selectTopic('cutoff');
+        }
+
+        function navigateStep(direction) {
+            currentIndex = (currentIndex + direction + stepSequence.length) % stepSequence.length;
+            selectTopic(stepSequence[currentIndex]);
+        }
+
+        // Helper to draw curved text cleanly across ALL browsers (avoids <textPath> mobile clipping bugs)
+        // Angle convention: 0 deg = Top (12 o'clock), 90 deg = Right (3 o'clock), 180 deg = Bottom (6 o'clock), 270 deg = Left (9 o'clock)
+        function drawCurvedLabel(container, text, radius, centerAngleDeg, options = {}) {
+            const {
+                fontSize = 13,
+                fontWeight = "600",
+                fill = "#1e1b4b",
+                topic = "overview",
+                flipBottom = false,
+                charSpacing = 1.0
+            } = options;
+
+            const svgNS = "http://www.w3.org/2000/svg";
+            const group = document.createElementNS(svgNS, "g");
+            group.setAttribute("class", "clickable-text");
+            group.addEventListener("click", () => selectTopic(topic));
+
+            // Group Myanmar syllable clusters so diacritics (ေ, ိ, ီ, ု, ူ, ်, ာ, ါ, း, ံ) stay attached to their base consonant
+            let clusters = [];
+            if (typeof Intl !== "undefined" && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter("my", { granularity: "grapheme" });
+                clusters = Array.from(segmenter.segment(text), s => s.segment);
+            } else {
+                clusters = text.match(/[\u1000-\u102A\u103F\u1040-\u104F\s\(\)၀-၉a-zA-Z0-9][\u102B-\u103E\u103A]*/g) || text.split("");
+            }
+
+            // Estimate angular width per cluster
+            const baseStepDeg = ((fontSize * 0.62) / radius) * (180 / Math.PI) * charSpacing;
+            const totalAngle = (clusters.length - 1) * baseStepDeg;
+
+            clusters.forEach((cluster, idx) => {
+                const offset = (idx * baseStepDeg) - (totalAngle / 2);
+                const angleDeg = flipBottom ? (centerAngleDeg - offset) : (centerAngleDeg + offset);
+                const angleRad = (angleDeg - 90) * (Math.PI / 180);
+
+                const x = 400 + radius * Math.cos(angleRad);
+                const y = 400 + radius * Math.sin(angleRad);
+                const rot = flipBottom ? (angleDeg - 180) : angleDeg;
+
+                const txtEl = document.createElementNS(svgNS, "text");
+                txtEl.setAttribute("x", x.toFixed(2));
+                txtEl.setAttribute("y", y.toFixed(2));
+                txtEl.setAttribute("text-anchor", "middle");
+                txtEl.setAttribute("dominant-baseline", "central");
+                txtEl.setAttribute("font-size", fontSize);
+                txtEl.setAttribute("font-weight", fontWeight);
+                txtEl.setAttribute("fill", fill);
+                txtEl.setAttribute("transform", `rotate(${rot.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)})`);
+                txtEl.textContent = cluster;
+                group.appendChild(txtEl);
+            });
+
+            container.appendChild(group);
+        }
+
+        function renderAllWheelLabels() {
+            const layer = document.getElementById("curved-labels-layer");
+            layer.innerHTML = "";
+
+            // --- QUADRANT 1 (Top-Right: 0° to 90°) ---
+            drawCurvedLabel(layer, "ကိလေသဝဋ် (၃) ပါး", 352, 24, { fontSize: 13.5, fill: "#ffffff", topic: "kilesa_vatta", charSpacing: 1.05 });
+            drawCurvedLabel(layer, "ကမ္မဝဋ် (၂) ပါး", 352, 68, { fontSize: 13.5, fill: "#ffffff", topic: "kamma_vatta", charSpacing: 1.05 });
+            drawCurvedLabel(layer, "အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး", 313, 45, { fontSize: 13, fill: "#1e1b4b", topic: "q1_factors", charSpacing: 1.0 });
+
+            // Ring 5 Q1
+            drawCurvedLabel(layer, "အဝိဇ္ဇာ", 275, 13, { fontSize: 12.5, fontWeight: "700", topic: "avijja" });
+            drawCurvedLabel(layer, "သင်္ခါရ", 275, 30, { fontSize: 12.5, fontWeight: "700", topic: "sankhara" });
+            drawCurvedLabel(layer, "တဏှာ", 275, 47, { fontSize: 12.5, fontWeight: "700", topic: "tanha" });
+            drawCurvedLabel(layer, "ဥပါဒါန်", 275, 64, { fontSize: 12.5, fontWeight: "700", topic: "upadana" });
+            drawCurvedLabel(layer, "ဘဝ", 275, 80, { fontSize: 12.5, fontWeight: "700", topic: "bhava" });
+
+            // Inner Rings Q1
+            drawCurvedLabel(layer, "လွန်လေပြီးသော အတိတ်ကာလ", 188, 45, { fontSize: 12, topic: "past_time", charSpacing: 0.95 });
+            drawCurvedLabel(layer, "အတိတ်အကြောင်းတလွှာ", 151, 45, { fontSize: 11.5, topic: "q1", charSpacing: 0.95 });
+            drawCurvedLabel(layer, "သမုဒယသစ္စာ", 112, 45, { fontSize: 11.5, fontWeight: "700", fill: "#7f1d1d", topic: "samudaya_sacca" });
+
+            // --- QUADRANT 2 (Bottom-Right: 90° to 180°) ---
+            drawCurvedLabel(layer, "ဝေဒနာနိရောဓာ တဏှာနိရောဓော ပဋိစ္စသမုပ္ပါဒ် ထွက်လမ်း", 352, 135, { fontSize: 12, fill: "#fde047", topic: "cutoff", flipBottom: true, charSpacing: 0.92 });
+            drawCurvedLabel(layer, "ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး", 313, 135, { fontSize: 12.5, fill: "#1e1b4b", topic: "q2_factors", flipBottom: true, charSpacing: 0.95 });
+
+            // Ring 5 Q2
+            drawCurvedLabel(layer, "ဝိညာဏ်", 275, 102, { fontSize: 12, fontWeight: "700", topic: "vinnana", flipBottom: true });
+            drawCurvedLabel(layer, "နာမ်ရုပ်", 275, 120, { fontSize: 12, fontWeight: "700", topic: "namarupa", flipBottom: true });
+            drawCurvedLabel(layer, "သဠာယတန", 275, 139, { fontSize: 12, fontWeight: "700", topic: "salayatana", flipBottom: true });
+            drawCurvedLabel(layer, "ဖဿ", 275, 157, { fontSize: 12, fontWeight: "700", topic: "phassa", flipBottom: true });
+            drawCurvedLabel(layer, "ဝေဒနာ", 275, 170, { fontSize: 12, fontWeight: "700", fill: "#b91c1c", topic: "vedana", flipBottom: true });
+
+            // Inner Rings Q2
+            drawCurvedLabel(layer, "ပစ္စုပ္ပန်ကာလ", 188, 135, { fontSize: 12, topic: "present_time", flipBottom: true });
+            drawCurvedLabel(layer, "ပစ္စုပ္ပန်အကျိုးတလွှာ", 151, 135, { fontSize: 11.5, topic: "q2", flipBottom: true });
+            drawCurvedLabel(layer, "ဒုက္ခသစ္စာ", 112, 135, { fontSize: 11.5, fontWeight: "700", fill: "#7f1d1d", topic: "dukkha_sacca", flipBottom: true });
+
+            // --- QUADRANT 3 (Bottom-Left: 180° to 270°) ---
+            drawCurvedLabel(layer, "မူလနှစ်ဖြာ သစ္စာနှစ်ခု လေးခုအလွှာ အင်္ဂါ (၁၂) ပါး", 352, 225, { fontSize: 12, fill: "#ffffff", topic: "overview", flipBottom: true, charSpacing: 0.92 });
+            drawCurvedLabel(layer, "ပစ္စုပ္ပန်အကြောင်း အခြင်းအရာ (၅) ပါး", 313, 225, { fontSize: 12.5, fill: "#1e1b4b", topic: "q3_factors", flipBottom: true, charSpacing: 0.95 });
+
+            // Ring 5 Q3
+            drawCurvedLabel(layer, "ဘဝ", 275, 191, { fontSize: 12, fontWeight: "700", topic: "bhava", flipBottom: true });
+            drawCurvedLabel(layer, "ဥပါဒါန်", 275, 206, { fontSize: 12, fontWeight: "700", topic: "upadana", flipBottom: true });
+            drawCurvedLabel(layer, "တဏှာ", 275, 223, { fontSize: 12, fontWeight: "700", topic: "tanha", flipBottom: true });
+            drawCurvedLabel(layer, "သင်္ခါရ", 275, 240, { fontSize: 12, fontWeight: "700", topic: "sankhara", flipBottom: true });
+            drawCurvedLabel(layer, "အဝိဇ္ဇာ", 275, 257, { fontSize: 12, fontWeight: "700", topic: "avijja", flipBottom: true });
+
+            // Inner Rings Q3
+            drawCurvedLabel(layer, "ယခုဖြစ်ဆဲ ပစ္စုပ္ပန်ကာလ", 188, 225, { fontSize: 11.5, topic: "present_time", flipBottom: true, charSpacing: 0.92 });
+            drawCurvedLabel(layer, "ပစ္စုပ္ပန်အကြောင်းတလွှာ", 151, 225, { fontSize: 11, topic: "q3", flipBottom: true, charSpacing: 0.9 });
+            drawCurvedLabel(layer, "သမုဒယသစ္စာ", 112, 225, { fontSize: 11.5, fontWeight: "700", fill: "#7f1d1d", topic: "samudaya_sacca", flipBottom: true });
+
+            // --- QUADRANT 4 (Top-Left: 270° to 360°) ---
+            drawCurvedLabel(layer, "ဝိပါကဝဋ် (၈) ပါး", 352, 315, { fontSize: 14, fill: "#ffffff", topic: "vipaka_vatta", charSpacing: 1.05 });
+            drawCurvedLabel(layer, "အနာဂတ်အကျိုး အခြင်းအရာ (၅) ပါး", 313, 315, { fontSize: 12.5, fill: "#1e1b4b", topic: "q4_factors", charSpacing: 0.95 });
+
+            // Ring 5 Q4
+            drawCurvedLabel(layer, "ဝိညာဏ်", 275, 281, { fontSize: 12, fontWeight: "700", topic: "vinnana" });
+            drawCurvedLabel(layer, "နာမ်ရုပ်", 275, 298, { fontSize: 12, fontWeight: "700", topic: "namarupa" });
+            drawCurvedLabel(layer, "သဠာယတန", 275, 317, { fontSize: 12, fontWeight: "700", topic: "salayatana" });
+            drawCurvedLabel(layer, "ဖဿ", 275, 336, { fontSize: 12, fontWeight: "700", topic: "phassa" });
+            drawCurvedLabel(layer, "ဝေဒနာ", 275, 350, { fontSize: 12, fontWeight: "700", topic: "vedana" });
+
+            // Inner Rings Q4
+            drawCurvedLabel(layer, "နောင်ဖြစ်လတ္တံ့ အနာဂတ်ကာလ", 188, 315, { fontSize: 11.5, topic: "future_time", charSpacing: 0.92 });
+            drawCurvedLabel(layer, "အနာဂတ်အကျိုးတလွှာ", 151, 315, { fontSize: 11.5, topic: "q4", charSpacing: 0.92 });
+            drawCurvedLabel(layer, "ဒုက္ခသစ္စာ", 112, 315, { fontSize: 11.5, fontWeight: "700", fill: "#7f1d1d", topic: "dukkha_sacca" });
+        }
+
+        // Initialize with Overview and render SVG curved labels on page load
+        window.onload = function() {
+            renderAllWheelLabels();
+            renderDetail('overview');
+        };
+    </script>
+</body>
+</html>
+```
