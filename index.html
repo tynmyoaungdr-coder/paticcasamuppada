@@ -1,0 +1,300 @@
+```html
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မိုးကုတ်ဆရာတော်ဘုရားကြီး၏ ပဋိစ္စသမုပ္ပါဒ် စက်ဝိုင်း</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            background-color: #fdfbf7;
+            color: #1e1b4b;
+        }
+        /* Interactive SVG text & path styling */
+        .clickable-node {
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .clickable-node:hover {
+            filter: brightness(1.12) drop-shadow(0 0 6px rgba(239, 68, 68, 0.5));
+        }
+        .clickable-text {
+            cursor: pointer;
+            transition: fill 0.2s ease, transform 0.2s ease;
+            user-select: none;
+        }
+        .clickable-text:hover {
+            fill: #dc2626 !important;
+            font-weight: 700;
+        }
+        .active-highlight {
+            stroke: #ef4444 !important;
+            stroke-width: 3px !important;
+            filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.7));
+        }
+        /* Custom scrollbar for detail panel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-indigo-950 text-amber-50 py-4 px-4 sm:px-8 shadow-md border-b-4 border-amber-500">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="text-center sm:text-left">
+                <h1 class="text-lg sm:text-2xl font-bold tracking-wide text-amber-300">
+                    မိုးကုတ်ဆရာတော်ဘုရားကြီး၏ ပဋိစ္စသမုပ္ပါဒ် စက်ဝိုင်းဒေသနာတော်
+                </h1>
+                <p class="text-xs sm:text-sm text-indigo-200 mt-1">
+                    စက်ဝိုင်းပေါ်ရှိ စာသားများနှင့် အကွက်များကို နှိပ်၍ အသေးစိတ် တရားသဘောများကို လေ့လာပါ
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="showOverview()" class="bg-amber-500 hover:bg-amber-600 text-indigo-950 font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow transition">
+                    ခြုံငုံသုံးသပ်ချက် (Overview)
+                </button>
+                <button onclick="showCutoffGuide()" class="bg-red-600 hover:bg-red-700 text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow transition">
+                    ဝဋ်ဖြတ်နည်း (Shortcut)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Left Column: Interactive Wheel SVG -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-lg border border-amber-200/80 p-2 sm:p-4 flex flex-col items-center justify-center relative">
+            
+            <!-- Quick Filter / Jump Pills -->
+            <div class="w-full flex flex-wrap justify-center gap-1.5 mb-2 text-xs">
+                <span class="text-slate-500 py-1 px-2">အမြန်ရွေးရန်:</span>
+                <button onclick="selectTopic('mula')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 text-indigo-950 font-medium border border-slate-300 transition">မူလ (၂) ဖြာ</button>
+                <button onclick="selectTopic('q1')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-200 text-amber-900 font-medium border border-amber-300 transition">အကွက် (၁) အတိတ်အကြောင်း</button>
+                <button onclick="selectTopic('q2')" class="px-2.5 py-1 rounded-full bg-cyan-50 hover:bg-cyan-200 text-cyan-900 font-medium border border-cyan-300 transition">အကွက် (၂) ပစ္စုပ္ပန်အကျိုး</button>
+                <button onclick="selectTopic('q3')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-200 text-rose-900 font-medium border border-rose-300 transition">အကွက် (၃) ပစ္စုပ္ပန်အကြောင်း</button>
+                <button onclick="selectTopic('q4')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-200 text-indigo-900 font-medium border border-indigo-300 transition">အကွက် (၄) အနာဂတ်အကျိုး</button>
+            </div>
+
+            <!-- SVG Wheel Container -->
+            <div class="w-full max-w-[650px] aspect-square relative">
+                <svg id="paticca-svg" viewBox="0 0 800 800" class="w-full h-full drop-shadow-sm">
+                    <defs>
+                        <!-- Curved Text Paths for Quadrant 1 (Top-Right: 0 to 90 deg from Top) -->
+                        <!-- Note: SVG angles: 0 is right (3 o'clock), -90 is top (12 o'clock), 90 is bottom (6 o'clock), 180 is left (9 o'clock) -->
+                        
+                        <!-- Ring 7: Outer Dark Navy Band (R = 352) -->
+                        <path id="p_q1_r7" d="M 415,48 A 352,352 0 0,1 752,385" fill="none"/>
+                        <path id="p_q2_r7" d="M 752,415 A 352,352 0 0,1 415,752" fill="none"/>
+                        <path id="p_q3_r7" d="M 385,752 A 352,352 0 0,1 48,415" fill="none"/>
+                        <path id="p_q4_r7" d="M 48,385 A 352,352 0 0,1 385,48" fill="none"/>
+
+                        <!-- Ring 6: Cream Band (R = 313) -->
+                        <path id="p_q1_r6" d="M 412,87 A 313,313 0 0,1 713,388" fill="none"/>
+                        <path id="p_q2_r6" d="M 713,412 A 313,313 0 0,1 412,713" fill="none"/>
+                        <path id="p_q3_r6" d="M 388,713 A 313,313 0 0,1 87,412" fill="none"/>
+                        <path id="p_q4_r6" d="M 87,388 A 313,313 0 0,1 388,87" fill="none"/>
+
+                        <!-- Ring 5: Cyan Band (R = 275) -->
+                        <path id="p_q1_r5" d="M 410,125 A 275,275 0 0,1 675,390" fill="none"/>
+                        <path id="p_q2_r5" d="M 675,410 A 275,275 0 0,1 410,675" fill="none"/>
+                        <path id="p_q3_r5" d="M 390,675 A 275,275 0 0,1 125,410" fill="none"/>
+                        <path id="p_q4_r5" d="M 125,390 A 275,275 0 0,1 390,125" fill="none"/>
+
+                        <!-- Ring 4: Gold/Yellow Band (R = 232) -->
+                        <path id="p_q1_r4" d="M 410,168 A 232,232 0 0,1 632,390" fill="none"/>
+                        <path id="p_q2_r4" d="M 632,410 A 232,232 0 0,1 410,632" fill="none"/>
+                        <path id="p_q3_r4" d="M 390,632 A 232,232 0 0,1 168,410" fill="none"/>
+                        <path id="p_q4_r4" d="M 168,390 A 232,232 0 0,1 390,168" fill="none"/>
+
+                        <!-- Ring 3: Lavender Band (R = 188) -->
+                        <path id="p_q1_r3" d="M 408,212 A 188,188 0 0,1 588,392" fill="none"/>
+                        <path id="p_q2_r3" d="M 588,408 A 188,188 0 0,1 408,588" fill="none"/>
+                        <path id="p_q3_r3" d="M 392,588 A 188,188 0 0,1 212,408" fill="none"/>
+                        <path id="p_q4_r3" d="M 212,392 A 188,188 0 0,1 392,212" fill="none"/>
+
+                        <!-- Ring 2: Pink/Coral Band (R = 152) -->
+                        <path id="p_q1_r2" d="M 408,248 A 152,152 0 0,1 552,392" fill="none"/>
+                        <path id="p_q2_r2" d="M 552,408 A 152,152 0 0,1 408,552" fill="none"/>
+                        <path id="p_q3_r2" d="M 392,552 A 152,152 0 0,1 248,408" fill="none"/>
+                        <path id="p_q4_r2" d="M 248,392 A 152,152 0 0,1 392,248" fill="none"/>
+
+                        <!-- Ring 1: Inner Yellow Sacca Band (R = 114) -->
+                        <path id="p_q1_r1" d="M 408,286 A 114,114 0 0,1 514,392" fill="none"/>
+                        <path id="p_q2_r1" d="M 514,408 A 114,114 0 0,1 408,514" fill="none"/>
+                        <path id="p_q3_r1" d="M 392,514 A 114,114 0 0,1 286,408" fill="none"/>
+                        <path id="p_q4_r1" d="M 286,392 A 114,114 0 0,1 392,286" fill="none"/>
+
+                        <!-- Arrowhead marker -->
+                        <marker id="red-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                        </marker>
+                    </defs>
+
+                    <!-- CONCENTRIC CIRCLES (Background Rings) -->
+                    <!-- Ring 7: Outer Dark Navy -->
+                    <circle cx="400" cy="400" r="372" fill="#1e1b4b" stroke="#0f172a" stroke-width="2"/>
+                    <!-- Ring 6: Cream -->
+                    <circle cx="400" cy="400" r="332" fill="#fef3c7" stroke="#1e1b4b" stroke-width="2"/>
+                    <!-- Ring 5: Cyan -->
+                    <circle cx="400" cy="400" r="294" fill="#67e8f9" stroke="#1e1b4b" stroke-width="2"/>
+                    <!-- Ring 4: Gold -->
+                    <circle cx="400" cy="400" r="254" fill="#facc15" stroke="#1e1b4b" stroke-width="2"/>
+                    <!-- Ring 3: Lavender -->
+                    <circle cx="400" cy="400" r="208" fill="#ddd6fe" stroke="#1e1b4b" stroke-width="2"/>
+                    <!-- Ring 2: Salmon/Pink -->
+                    <circle cx="400" cy="400" r="170" fill="#fda4af" stroke="#1e1b4b" stroke-width="2"/>
+                    <!-- Ring 1: Pale Yellow -->
+                    <circle cx="400" cy="400" r="132" fill="#fef08a" stroke="#1e1b4b" stroke-width="2"/>
+
+                    <!-- QUADRANT DIVIDERS (Dark Navy Wedges for အစပ် ၃ ပါး & Top Entry) -->
+                    <!-- Top Divider (12 o'clock) -->
+                    <polygon points="384,28 416,28 408,312 392,312" fill="#1e1b4b"/>
+                    <!-- Right Divider (3 o'clock - အစပ် ၁) -->
+                    <polygon points="772,384 772,416 488,408 488,392" fill="#1e1b4b" class="clickable-node" onclick="selectTopic('asat1')"/>
+                    <!-- Bottom Divider (6 o'clock - အစပ် ၂) -->
+                    <polygon points="384,772 416,772 408,488 392,488" fill="#1e1b4b" class="clickable-node" onclick="selectTopic('asat2')"/>
+                    <!-- Left Divider (9 o'clock - အစပ် ၃) -->
+                    <polygon points="28,384 28,416 312,408 312,392" fill="#1e1b4b" class="clickable-node" onclick="selectTopic('asat3')"/>
+
+                    <!-- CENTER CIRCLE: မူလ (၂) ဖြာ -->
+                    <g class="clickable-node" onclick="selectTopic('mula')">
+                        <circle cx="400" cy="400" r="88" fill="#ffffff" stroke="#1e1b4b" stroke-width="3"/>
+                        <text x="400" y="388" text-anchor="middle" font-size="24" font-weight="700" fill="#1e1b4b">အဝိဇ္ဇာ</text>
+                        <text x="400" y="424" text-anchor="middle" font-size="24" font-weight="700" fill="#1e1b4b">တဏှာ</text>
+                    </g>
+
+                    <!-- OUTER QUADRANT NUMBERS (၁, ၂, ၃, ၄) & BIG RED ARROWS -->
+                    <!-- Top Big Red Entry Arrow -->
+                    <g class="clickable-node" onclick="selectTopic('mula')">
+                        <path d="M 392,4 L 408,4 L 408,140 L 418,140 L 400,172 L 382,140 L 392,140 Z" fill="#dc2626"/>
+                    </g>
+                    <!-- Bottom Big Red Exit Arrow -->
+                    <g class="clickable-node" onclick="showCutoffGuide()">
+                        <path d="M 392,625 L 408,625 L 408,765 L 424,765 L 400,796 L 376,765 L 392,765 Z" fill="#dc2626"/>
+                    </g>
+
+                    <!-- Quadrant 1 Number & Curved Arrow -->
+                    <g class="clickable-node" onclick="selectTopic('q1')">
+                        <text x="725" y="110" font-size="34" font-weight="700" fill="#334155">၁</text>
+                        <path d="M 605,45 A 385,385 0 0,1 748,175" fill="none" stroke="#dc2626" stroke-width="8" marker-end="url(#red-arrow)"/>
+                    </g>
+                    <!-- Quadrant 2 Number & Curved Arrow -->
+                    <g class="clickable-node" onclick="selectTopic('q2')">
+                        <text x="725" y="720" font-size="34" font-weight="700" fill="#334155">၂</text>
+                        <path d="M 748,625 A 385,385 0 0,1 625,748" fill="none" stroke="#dc2626" stroke-width="8" marker-end="url(#red-arrow)"/>
+                    </g>
+                    <!-- Quadrant 3 Number & Curved Arrow -->
+                    <g class="clickable-node" onclick="selectTopic('q3')">
+                        <text x="55" y="720" font-size="34" font-weight="700" fill="#334155">၃</text>
+                        <path d="M 175,748 A 385,385 0 0,1 48,625" fill="none" stroke="#dc2626" stroke-width="8" marker-end="url(#red-arrow)"/>
+                    </g>
+                    <!-- Quadrant 4 Number & Curved Arrow -->
+                    <g class="clickable-node" onclick="selectTopic('q4')">
+                        <text x="55" y="110" font-size="34" font-weight="700" fill="#334155">၄</text>
+                        <path d="M 48,175 A 385,385 0 0,1 175,48" fill="none" stroke="#dc2626" stroke-width="8" marker-end="url(#red-arrow)"/>
+                    </g>
+
+                    <!-- ==================== TEXT LABELS ON WHEEL ==================== -->
+
+                    <!-- QUADRANT 1 (Top-Right) -->
+                    <!-- Ring 7: ဝဋ် (၃) ပါး -->
+                    <text font-size="14" font-weight="600" fill="#ffffff" class="clickable-text" onclick="selectTopic('kilesa_vatta')">
+                        <textPath href="#p_q1_r7" startOffset="14%">ကိလေသဝဋ် (၃) ပါး</textPath>
+                    </text>
+                    <text font-size="14" font-weight="600" fill="#ffffff" class="clickable-text" onclick="selectTopic('kamma_vatta')">
+                        <textPath href="#p_q1_r7" startOffset="66%">ကမ္မဝဋ် (၂) ပါး</textPath>
+                    </text>
+
+                    <!-- Ring 6: အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး -->
+                    <text font-size="13.5" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q1_factors')">
+                        <textPath href="#p_q1_r6" startOffset="50%" text-anchor="middle">အတိတ်အကြောင်း အခြင်းအရာ (၅) ပါး</textPath>
+                    </text>
+
+                    <!-- Ring 5: အဝိဇ္ဇာ သင်္ခါရ တဏှာ ဥပါဒါန် ဘဝ -->
+                    <text font-size="13" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q1_r5" startOffset="8%" class="clickable-text" onclick="selectTopic('avijja')">အဝိဇ္ဇာ</textPath>
+                    </text>
+                    <text font-size="13" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q1_r5" startOffset="28%" class="clickable-text" onclick="selectTopic('sankhara')">သင်္ခါရ</textPath>
+                    </text>
+                    <text font-size="13" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q1_r5" startOffset="48%" class="clickable-text" onclick="selectTopic('tanha')">တဏှာ</textPath>
+                    </text>
+                    <text font-size="13" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q1_r5" startOffset="66%" class="clickable-text" onclick="selectTopic('upadana')">ဥပါဒါန်</textPath>
+                    </text>
+                    <text font-size="13" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q1_r5" startOffset="86%" class="clickable-text" onclick="selectTopic('bhava')">ဘဝ</textPath>
+                    </text>
+
+                    <!-- Ring 4: အဝိဇ္ဇာ & သင်္ခါရ (Main Past Causes) -->
+                    <g class="clickable-node" onclick="selectTopic('avijja')">
+                        <ellipse cx="472" cy="182" rx="28" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(18 472 182)"/>
+                        <text x="472" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b" transform="rotate(18 472 182)">အဝိဇ္ဇာ</text>
+                    </g>
+                    <g class="clickable-node" onclick="selectTopic('sankhara')">
+                        <ellipse cx="585" cy="272" rx="26" ry="15" fill="#fef08a" stroke="#dc2626" stroke-width="2" transform="rotate(52 585 272)"/>
+                        <text x="585" y="277" text-anchor="middle" font-size="14" font-weight="700" fill="#1e1b4b" transform="rotate(52 585 272)">သင်္ခါရ</text>
+                    </g>
+
+                    <!-- Ring 3: လွန်လေပြီးသော အတိတ်ကာလ -->
+                    <text font-size="12.5" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('past_time')">
+                        <textPath href="#p_q1_r3" startOffset="50%" text-anchor="middle">လွန်လေပြီးသော အတိတ်ကာလ</textPath>
+                    </text>
+                    <!-- Ring 2: အတိတ်အကြောင်းတလွှာ -->
+                    <text font-size="12" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q1')">
+                        <textPath href="#p_q1_r2" startOffset="50%" text-anchor="middle">အတိတ်အကြောင်းတလွှာ</textPath>
+                    </text>
+                    <!-- Ring 1: သမုဒယသစ္စာ -->
+                    <text font-size="12" font-weight="700" fill="#7f1d1d" class="clickable-text" onclick="selectTopic('samudaya_sacca')">
+                        <textPath href="#p_q1_r1" startOffset="50%" text-anchor="middle">သမုဒယသစ္စာ</textPath>
+                    </text>
+
+
+                    <!-- QUADRANT 2 (Bottom-Right) -->
+                    <!-- Ring 7: ဝေဒနာနိရောဓာ တဏှာနိရောဓော... -->
+                    <text font-size="12" font-weight="600" fill="#fde047" class="clickable-text" onclick="showCutoffGuide()">
+                        <textPath href="#p_q2_r7" startOffset="50%" text-anchor="middle">ဝေဒနာနိရောဓာ တဏှာနိရောဓော ပဋိစ္စသမုပ္ပါဒ် ထွက်လမ်း</textPath>
+                    </text>
+
+                    <!-- Ring 6: ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး -->
+                    <text font-size="13" font-weight="600" fill="#1e1b4b" class="clickable-text" onclick="selectTopic('q2_factors')">
+                        <textPath href="#p_q2_r6" startOffset="50%" text-anchor="middle">ပစ္စုပ္ပန်အကျိုး အခြင်းအရာ (၅) ပါး</textPath>
+                    </text>
+
+                    <!-- Ring 5: ဝိညာဏ် နာမ်ရုပ် သဠာယတန ဖဿ ဝေဒနာ -->
+                    <text font-size="12.5" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q2_r5" startOffset="6%" class="clickable-text" onclick="selectTopic('vinnana')">ဝိညာဏ်</textPath>
+                    </text>
+                    <text font-size="12.5" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q2_r5" startOffset="26%" class="clickable-text" onclick="selectTopic('namarupa')">နာမ်ရုပ်</textPath>
+                    </text>
+                    <text font-size="12.5" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q2_r5" startOffset="46%" class="clickable-text" onclick="selectTopic('salayatana')">သဠာယတန</textPath>
+                    </text>
+                    <text font-size="12.5" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q2_r5" startOffset="69%" class="clickable-text" onclick="selectTopic('phassa')">ဖဿ</textPath>
+                    </text>
+                    <text font-size="12.5" font-weight="700" fill="#0f172a">
+                        <textPath href="#p_q2_r5" startOffset="83%" class="clickable-text" onclick="selectTopic('vedana')">ဝေဒနာ</textPath>
+                    </text>
+
+                    <!-- Ring 4: ဝိညာဏ် နာမ်ရုပ် သဠာယတန ဖဿ ဝေဒနာ (Sta
